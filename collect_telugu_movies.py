@@ -176,7 +176,7 @@ def fetch_one_movie(movie_id):
         return  # already cached, skip
 
     data = api_get(f"/movie/{movie_id}", {
-        "append_to_response": "credits,external_ids",
+        "append_to_response": "credits,external_ids,reviews",
         "language": "en-US",
     })
     out_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -218,6 +218,7 @@ def build_dataset():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     movies_out = []
+    reviews_out = {}  # str(movie_id) -> list of review dicts
     actors = {}  # id -> actor record (accumulated)
     costar_weight = defaultdict(int)  # (id_a, id_b) sorted tuple -> shared movie count
 
@@ -260,6 +261,19 @@ def build_dataset():
             ],
         })
         kept += 1
+
+        raw_reviews = (m.get("reviews") or {}).get("results") or []
+        if raw_reviews:
+            reviews_out[str(m["id"])] = [
+                {
+                    "author": r.get("author"),
+                    "rating": (r.get("author_details") or {}).get("rating"),
+                    "content": r.get("content"),
+                    "created_at": (r.get("created_at") or "")[:10],
+                }
+                for r in raw_reviews[:10]
+                if r.get("content")
+            ]
 
         # accumulate actor records
         cast_ids_this_movie = []
@@ -430,6 +444,7 @@ def build_dataset():
     (DATA_DIR / "movies.json").write_text(json.dumps(movies_out, ensure_ascii=False), encoding="utf-8")
     (DATA_DIR / "actors.json").write_text(json.dumps(actors_out, ensure_ascii=False), encoding="utf-8")
     (DATA_DIR / "costar_edges.json").write_text(json.dumps(edges_out, ensure_ascii=False), encoding="utf-8")
+    (DATA_DIR / "reviews.json").write_text(json.dumps(reviews_out, ensure_ascii=False), encoding="utf-8")
 
     # Sync to app/public/data
     public_data_dir = Path("app/public/data")
@@ -437,10 +452,11 @@ def build_dataset():
         (public_data_dir / "movies.json").write_text(json.dumps(movies_out, ensure_ascii=False), encoding="utf-8")
         (public_data_dir / "actors.json").write_text(json.dumps(actors_out, ensure_ascii=False), encoding="utf-8")
         (public_data_dir / "costar_edges.json").write_text(json.dumps(edges_out, ensure_ascii=False), encoding="utf-8")
+        (public_data_dir / "reviews.json").write_text(json.dumps(reviews_out, ensure_ascii=False), encoding="utf-8")
 
     print(f"Kept {kept} strictly-Telugu movies (of {len(files)} cached).")
-    print(f"Actors: {len(actors_out)}   Co-star edges: {len(edges_out)}")
-    print(f"Written to {DATA_DIR}/movies.json, actors.json, costar_edges.json (and synced to app/public/data)")
+    print(f"Actors: {len(actors_out)}   Co-star edges: {len(edges_out)}   Movies with reviews: {len(reviews_out)}")
+    print(f"Written to {DATA_DIR}/movies.json, actors.json, costar_edges.json, reviews.json (and synced to app/public/data)")
 
 
 # ----------------------------------------------------------------------------
