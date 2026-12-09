@@ -6,10 +6,11 @@ import { NodeDiamondProgram } from './rendering/NodeDiamondProgram';
 import { loadGraphData } from './data/parser';
 import Sidebar from './components/Sidebar';
 import SearchBar from './components/SearchBar';
+import YearTimelineFilter, { MIN_YEAR, MAX_YEAR } from './components/YearTimelineFilter';
 
 import DobScale from './components/DobScale';
 
-const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelectedNode, setIsLoading, setSigmaInstance, castNetworkMode = true }) => {
+const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelectedNode, setIsLoading, setSigmaInstance, castNetworkMode = true, yearRange }) => {
   const loadGraph = useLoadGraph();
   const sigma = useSigma();
   const registerEvents = useRegisterEvents();
@@ -58,11 +59,38 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
     const graph = sigma.getGraph();
     if (!graph) return;
 
+    const isYearFiltered = Boolean(yearRange && (yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR));
+    let visibleNodes = null;
+    if (isYearFiltered) {
+      visibleNodes = new Set();
+      const [minY, maxY] = yearRange;
+      graph.forEachNode((node, attrs) => {
+        if (attrs.nodeType === 'movie') {
+          const y = attrs.data?.year;
+          if (y && y >= minY && y <= maxY) {
+            visibleNodes.add(node);
+            graph.forEachNeighbor(node, (nbr) => visibleNodes.add(nbr));
+          }
+        }
+      });
+    }
+
     const activeNodeId = hoveredNodeId || selectedNodeId;
 
     if (!activeNodeId) {
-      sigma.setSetting("nodeReducer", null);
-      sigma.setSetting("edgeReducer", null);
+      if (!isYearFiltered) {
+        sigma.setSetting("nodeReducer", null);
+        sigma.setSetting("edgeReducer", null);
+      } else {
+        sigma.setSetting("nodeReducer", (node, data) =>
+          visibleNodes.has(node) ? data : { ...data, hidden: true }
+        );
+        sigma.setSetting("edgeReducer", (edge, data) => {
+          const u = graph.source(edge);
+          const v = graph.target(edge);
+          return visibleNodes.has(u) && visibleNodes.has(v) ? data : { ...data, hidden: true };
+        });
+      }
       return;
     }
 
@@ -304,7 +332,69 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
       }
       return res;
     });
-  }, [hoveredNodeId, selectedNodeId, sigma, castNetworkMode]);
+  }, [hoveredNodeId, selectedNodeId, sigma, castNetworkMode, yearRange]);
+
+  useEffect(() => {
+    const graph = sigma.getGraph();
+    if (!graph || graph.order === 0) return;
+
+    const camera = sigma.getCamera();
+    const isYearFiltered = Boolean(yearRange && (yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR));
+
+    if (!isYearFiltered) {
+      const initialCamera = sigma.getSetting("initialCameraState") || { x: 0.5, y: 0.5, ratio: 1 };
+      camera.animate(initialCamera, { duration: 350 });
+      return;
+    }
+
+    const [minYYear, maxYYear] = yearRange;
+    const visibleNodes = new Set();
+    let fullMinX = Infinity, fullMaxX = -Infinity, fullMinY = Infinity, fullMaxY = -Infinity;
+
+    graph.forEachNode((node, attrs) => {
+      const gx = attrs.x;
+      const gy = attrs.y;
+      if (typeof gx === 'number' && typeof gy === 'number') {
+        if (gx < fullMinX) fullMinX = gx;
+        if (gx > fullMaxX) fullMaxX = gx;
+        if (gy < fullMinY) fullMinY = gy;
+        if (gy > fullMaxY) fullMaxY = gy;
+      }
+      if (attrs.nodeType === 'movie') {
+        const y = attrs.data?.year;
+        if (y && y >= minYYear && y <= maxYYear) {
+          visibleNodes.add(node);
+          graph.forEachNeighbor(node, (nbr) => visibleNodes.add(nbr));
+        }
+      }
+    });
+
+    if (visibleNodes.size === 0 || !isFinite(fullMinX)) return;
+
+    let visMinX = Infinity, visMaxX = -Infinity, visMinY = Infinity, visMaxY = -Infinity;
+    for (const id of visibleNodes) {
+      const gx = graph.getNodeAttribute(id, 'x');
+      const gy = graph.getNodeAttribute(id, 'y');
+      if (typeof gx === 'number' && typeof gy === 'number') {
+        if (gx < visMinX) visMinX = gx;
+        if (gx > visMaxX) visMaxX = gx;
+        if (gy < visMinY) visMinY = gy;
+        if (gy > visMaxY) visMaxY = gy;
+      }
+    }
+
+    if (!isFinite(visMinX)) return;
+
+    const fullW = fullMaxX - fullMinX || 1;
+    const fullH = fullMaxY - fullMinY || 1;
+    const cx = ((visMinX + visMaxX) / 2 - fullMinX) / fullW;
+    const cy = ((visMinY + visMaxY) / 2 - fullMinY) / fullH;
+    const spanX = (visMaxX - visMinX) / fullW;
+    const spanY = (visMaxY - visMinY) / fullH;
+    const ratio = Math.min(Math.max(Math.max(spanX, spanY) * 1.15, 0.08), 1.0);
+
+    camera.animate({ x: cx, y: cy, ratio }, { duration: 350 });
+  }, [yearRange, sigma]);
 
   return null;
 };
@@ -385,6 +475,7 @@ function App() {
   
   const [leftOpen, setLeftOpen] = useState(true);
   const [rightOpen, setRightOpen] = useState(true);
+  const [yearRange, setYearRange] = useState([MIN_YEAR, MAX_YEAR]);
 
   return (
     <>
@@ -403,6 +494,12 @@ function App() {
             <p style={{ marginTop: '16px' }}>
               Explore the constellation of Telugu cinema. Search for your favorite actors, directors, or movies.
             </p>
+            <YearTimelineFilter
+              sigmaInstance={sigmaInstance}
+              isLoading={isLoading}
+              yearRange={yearRange}
+              setYearRange={setYearRange}
+            />
           </div>
         </aside>
 
@@ -427,6 +524,7 @@ function App() {
               setIsLoading={setIsLoading}
               setSigmaInstance={setSigmaInstance}
               castNetworkMode={castNetworkMode}
+              yearRange={yearRange}
             />
             <DobScale />
           </SigmaContainer>
@@ -442,6 +540,8 @@ function App() {
             sigmaInstance={sigmaInstance}
             castNetworkMode={castNetworkMode}
             setCastNetworkMode={setCastNetworkMode}
+            yearRange={yearRange}
+            isLoading={isLoading}
           />
         </aside>
       </div>

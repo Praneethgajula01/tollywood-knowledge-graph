@@ -1,13 +1,68 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Focus, Maximize2, Network, X } from 'lucide-react';
 
-const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaInstance, castNetworkMode = true, setCastNetworkMode }) => {
+let reviewsCache = null;
+let reviewsPromise = null;
+
+function loadReviews() {
+  if (reviewsCache) return Promise.resolve(reviewsCache);
+  if (!reviewsPromise) {
+    reviewsPromise = fetch('/data/reviews.json')
+      .then((res) => (res.ok ? res.json() : {}))
+      .then((json) => {
+        reviewsCache = json || {};
+        return reviewsCache;
+      })
+      .catch(() => {
+        reviewsCache = {};
+        return reviewsCache;
+      });
+  }
+  return reviewsPromise;
+}
+
+function getWatchVerdict(voteAverage, voteCount) {
+  if (!voteAverage || !voteCount || voteCount < 10) {
+    return { label: 'Not Enough Votes', color: '#8b949e' };
+  }
+  if (voteAverage >= 7.5 && voteCount >= 50) {
+    return { label: 'Must Watch', color: '#2ea043' };
+  }
+  if (voteAverage >= 6.5) {
+    return { label: 'Worth a Watch', color: '#ffb627' };
+  }
+  if (voteAverage >= 5.0) {
+    return { label: 'Mixed', color: '#d29922' };
+  }
+  return { label: 'Skip / Niche', color: '#f85149' };
+}
+
+const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaInstance, castNetworkMode = true, setCastNetworkMode, yearRange, isLoading }) => {
   const [nodeData, setNodeData] = useState(null);
   const [cast, setCast] = useState([]);
   const [movieDirectors, setMovieDirectors] = useState([]);
   const [topActor, setTopActor] = useState(null); // Actor with most movies
   const [topActress, setTopActress] = useState(null); // Actress with most movies
   const [topDirector, setTopDirector] = useState(null); // Prolific director
+  const [reviews, setReviews] = useState([]);
+  const [expandedReviews, setExpandedReviews] = useState({});
+
+  useEffect(() => {
+    setExpandedReviews({});
+    if (nodeData?.type !== 'movie' || !nodeData?.data?.id) {
+      setReviews([]);
+      return;
+    }
+    let cancelled = false;
+    loadReviews().then((allReviews) => {
+      if (!cancelled) {
+        setReviews(allReviews[String(nodeData.data.id)] || []);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [nodeData]);
 
   const handleSelectNode = (nodeId) => {
     if (!nodeId || !setSelectedNodeId) return;
@@ -126,7 +181,7 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
       if (graph.hasNode(selectedNodeId)) {
         const attrs = graph.getNodeAttributes(selectedNodeId);
         setNodeData(attrs);
-        
+
         if (attrs.nodeType === 'movie') {
           const neighbors = graph.neighbors(selectedNodeId);
           const actors = neighbors
@@ -195,8 +250,221 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
     }
   }, [sigmaInstance]);
 
+  const eraStats = useMemo(() => {
+    if (!sigmaInstance || isLoading) return null;
+    const graph = sigmaInstance.getGraph();
+    if (!graph || graph.order === 0) return null;
+
+    const [startYear, endYear] = yearRange || [1910, 2026];
+    let movieCount = 0;
+    let directorDebutCount = 0;
+    const actorIds = new Set();
+    const activeDirectorIds = new Set();
+    const yearCounts = new Map();
+    const genreCounts = new Map();
+    const actorMovieCounts = new Map();
+    const directorMovieCounts = new Map();
+    let ratingSum = 0;
+    let ratedCount = 0;
+    let topMovie = null;
+
+    graph.forEachNode((node, attrs) => {
+      if (attrs.nodeType === 'director') {
+        const dy = attrs.data?.debut_year;
+        if (dy && dy >= startYear && dy <= endYear) {
+          directorDebutCount += 1;
+        }
+        return;
+      }
+
+      if (attrs.nodeType !== 'movie') return;
+      const y = attrs.data?.year;
+      if (!y || y < startYear || y > endYear) return;
+
+      movieCount += 1;
+      yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+
+      const genres = attrs.data?.genres || [];
+      genres.forEach((g) => genreCounts.set(g, (genreCounts.get(g) || 0) + 1));
+
+      const va = attrs.data?.vote_average;
+      const vc = attrs.data?.vote_count || 0;
+      if (va > 0 && vc >= 10) {
+        ratingSum += va;
+        ratedCount += 1;
+        if (!topMovie || va > topMovie.vote_average || (va === topMovie.vote_average && vc > topMovie.vote_count)) {
+          topMovie = { nodeId: node, label: attrs.label, year: y, vote_average: va, vote_count: vc };
+        }
+      }
+
+      graph.forEachNeighbor(node, (nbr) => {
+        const nType = graph.getNodeAttribute(nbr, 'nodeType');
+        if (nType === 'actor') {
+          actorIds.add(nbr);
+          actorMovieCounts.set(nbr, (actorMovieCounts.get(nbr) || 0) + 1);
+        } else if (nType === 'director') {
+          activeDirectorIds.add(nbr);
+          directorMovieCounts.set(nbr, (directorMovieCounts.get(nbr) || 0) + 1);
+        }
+      });
+    });
+
+    let peakYear = null;
+    yearCounts.forEach((count, year) => {
+      if (!peakYear || count > peakYear.count) {
+        peakYear = { year, count };
+      }
+    });
+
+    const topGenres = Array.from(genreCounts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([name, count]) => ({ name, count }));
+
+    let topActorInEra = null;
+    actorMovieCounts.forEach((count, nodeId) => {
+      if (!topActorInEra || count > topActorInEra.count) {
+        topActorInEra = { nodeId, label: graph.getNodeAttribute(nodeId, 'label'), count };
+      }
+    });
+
+    let topDirectorInEra = null;
+    directorMovieCounts.forEach((count, nodeId) => {
+      if (!topDirectorInEra || count > topDirectorInEra.count) {
+        topDirectorInEra = { nodeId, label: graph.getNodeAttribute(nodeId, 'label'), count };
+      }
+    });
+
+    return {
+      startYear,
+      endYear,
+      movieCount,
+      actorCount: actorIds.size,
+      directorDebutCount,
+      activeDirectorCount: activeDirectorIds.size,
+      avgRating: ratedCount > 0 ? ratingSum / ratedCount : null,
+      peakYear,
+      topGenres,
+      topActor: topActorInEra,
+      topDirector: topDirectorInEra,
+      topMovie,
+    };
+  }, [sigmaInstance, isLoading, yearRange]);
+
   if (!nodeData) {
-    return <div className="panel" style={{ alignItems: 'center', justifyContent: 'center', height: '100%', color: 'white' }}>Select a node to view details</div>;
+    if (!eraStats) {
+      return (
+        <div className="panel" style={{ alignItems: 'center', justifyContent: 'center', height: '100%', color: 'white' }}>
+          Select a node to view details
+        </div>
+      );
+    }
+
+    const topMovieVerdict = eraStats.topMovie
+      ? getWatchVerdict(eraStats.topMovie.vote_average, eraStats.topMovie.vote_count)
+      : null;
+
+    return (
+      <div className="panel" style={{ overflowY: 'auto' }}>
+        <div className="detail-header" style={{ marginBottom: '12px' }}>
+          <div>
+            <span className="badge" style={{ marginBottom: '6px', display: 'inline-block' }}>
+              {eraStats.startYear} – {eraStats.endYear}
+            </span>
+            <h2 style={{ margin: 0 }}>Live Era Snapshot</h2>
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '14px' }}>
+          <div style={{ padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Movies</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 700 }}>{eraStats.movieCount.toLocaleString()}</div>
+          </div>
+          <div style={{ padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Actors</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 700 }}>{eraStats.actorCount.toLocaleString()}</div>
+          </div>
+          <div style={{ padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Director Debuts</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 700 }}>{eraStats.directorDebutCount.toLocaleString()}</div>
+          </div>
+          <div style={{ padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Avg Rating</div>
+            <div style={{ fontSize: '1.25rem', fontWeight: 700 }}>
+              {eraStats.avgRating ? eraStats.avgRating.toFixed(2) : '—'}
+            </div>
+          </div>
+        </div>
+
+        <div className="meta-list">
+          {eraStats.peakYear && (
+            <div className="meta-item">
+              <span className="meta-label">Peak Year</span>
+              <span className="meta-value">{eraStats.peakYear.year} ({eraStats.peakYear.count} movies)</span>
+            </div>
+          )}
+
+          {eraStats.topGenres.length > 0 && (
+            <div className="meta-item">
+              <span className="meta-label">Top Genres</span>
+              <span className="meta-value">{eraStats.topGenres.map((g) => g.name).join(', ')}</span>
+            </div>
+          )}
+
+          {eraStats.topActor && (
+            <div
+              className="result clickable"
+              style={{ cursor: 'pointer' }}
+              onClick={() => handleSelectNode(eraStats.topActor.nodeId)}
+              title="Click to view actor on graph"
+            >
+              <span className="title">Most Prolific Actor: {eraStats.topActor.label}</span>
+              <span className="sub">{eraStats.topActor.count} movies in era</span>
+            </div>
+          )}
+
+          {eraStats.topDirector && (
+            <div
+              className="result clickable"
+              style={{ cursor: 'pointer' }}
+              onClick={() => handleSelectNode(eraStats.topDirector.nodeId)}
+              title="Click to view director on graph"
+            >
+              <span className="title">Most Prolific Director: {eraStats.topDirector.label}</span>
+              <span className="sub">{eraStats.topDirector.count} movies in era</span>
+            </div>
+          )}
+
+          {eraStats.topMovie && (
+            <div
+              className="result clickable"
+              style={{ cursor: 'pointer' }}
+              onClick={() => handleSelectNode(eraStats.topMovie.nodeId)}
+              title="Click to view movie on graph"
+            >
+              <span className="title">Highest Rated: {eraStats.topMovie.label}</span>
+              <span className="sub" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                <span>{eraStats.topMovie.year} • {eraStats.topMovie.vote_average.toFixed(1)}</span>
+                {topMovieVerdict && (
+                  <span
+                    style={{
+                      fontSize: '0.72em',
+                      fontWeight: 600,
+                      padding: '1px 6px',
+                      borderRadius: '999px',
+                      backgroundColor: topMovieVerdict.color,
+                      color: '#ffffff',
+                    }}
+                  >
+                    {topMovieVerdict.label}
+                  </span>
+                )}
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    );
   }
 
   const { nodeType: type, data, label } = nodeData;
@@ -219,8 +487,8 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
           <div className={`badge badge-${type}`}>
             {type === 'director' ? '◆ DIRECTOR' : type}
           </div>
-          <button 
-            className="sidebar-close-btn" 
+          <button
+            className="sidebar-close-btn"
             onClick={handleDeselect}
             title="Deselect node & reset view"
           >
@@ -239,7 +507,7 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
             <img src={data.profile_url} alt={label} className={`sidebar-image ${type}`} />
           </div>
         )}
-        
+
         {type === 'movie' && (
           <div className="meta-list">
             <div className="meta-item">
@@ -253,15 +521,15 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                 <span className="meta-label">Director</span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {movieDirectors.map(dir => (
-                    <span 
-                      key={dir.nodeId} 
+                    <span
+                      key={dir.nodeId}
                       className="result clickable"
-                      style={{ 
-                        cursor: 'pointer', 
+                      style={{
+                        cursor: 'pointer',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
-                        padding: '4px 10px', 
+                        padding: '4px 10px',
                         borderRadius: '16px',
                         backgroundColor: 'rgba(2, 132, 199, 0.25)',
                         border: '1px solid rgba(56, 189, 248, 0.4)',
@@ -292,27 +560,101 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                 <span className="meta-value">{data.genres.join(', ')}</span>
               </div>
             )}
-            {data.vote_average > 0 && (
-              <div className="meta-item">
-                <span className="meta-label">Rating</span>
-                <span className="meta-value rating">{Number(data.vote_average).toFixed(1)}</span>
-              </div>
-            )}
+            {data.vote_average > 0 && (() => {
+              const verdict = getWatchVerdict(data.vote_average, data.vote_count);
+              return (
+                <div className="meta-item">
+                  <span className="meta-label">Rating</span>
+                  <span className="meta-value rating" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span>{Number(data.vote_average).toFixed(1)}</span>
+                    {data.vote_count ? (
+                      <span style={{ fontSize: '0.8em', opacity: 0.7 }}>({data.vote_count.toLocaleString()} votes)</span>
+                    ) : null}
+                    <span
+                      style={{
+                        fontSize: '0.72em',
+                        fontWeight: 600,
+                        padding: '2px 8px',
+                        borderRadius: '999px',
+                        backgroundColor: verdict.color,
+                        color: '#ffffff',
+                      }}
+                    >
+                      {verdict.label}
+                    </span>
+                  </span>
+                </div>
+              );
+            })()}
             {data.overview && (
               <div className="overview-container">
                 <span className="meta-label block">Overview</span>
                 <p className="overview-text">{data.overview}</p>
               </div>
             )}
-            
+
+            {reviews.length > 0 && (
+              <div className="movie-reviews-list" style={{ marginTop: '14px' }}>
+                <span className="meta-label block" style={{ marginBottom: '8px' }}>
+                  Reviews ({reviews.length})
+                </span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '260px', overflowY: 'auto', paddingRight: '4px' }}>
+                  {reviews.map((rev, idx) => {
+                    const isExpanded = Boolean(expandedReviews[idx]);
+                    const isLong = rev.content && rev.content.length > 180;
+                    const text = isLong && !isExpanded ? `${rev.content.slice(0, 180)}...` : rev.content;
+                    return (
+                      <div
+                        key={`${rev.author || 'anon'}-${idx}`}
+                        style={{
+                          padding: '8px 10px',
+                          borderRadius: '6px',
+                          background: 'rgba(255, 255, 255, 0.04)',
+                          border: '1px solid rgba(255, 255, 255, 0.08)',
+                          fontSize: '0.82rem',
+                          lineHeight: 1.45,
+                        }}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px', opacity: 0.85, fontSize: '0.76rem' }}>
+                          <strong>{rev.author || 'TMDB User'}</strong>
+                          <span>
+                            {rev.rating ? `★ ${rev.rating}/10` : ''}
+                            {rev.rating && rev.created_at ? ' • ' : ''}
+                            {rev.created_at || ''}
+                          </span>
+                        </div>
+                        <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{text}</p>
+                        {isLong && (
+                          <button
+                            type="button"
+                            onClick={() => setExpandedReviews((prev) => ({ ...prev, [idx]: !prev[idx] }))}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              color: '#ffb627',
+                              cursor: 'pointer',
+                              padding: '4px 0 0',
+                              fontSize: '0.76rem',
+                            }}
+                          >
+                            {isExpanded ? 'Show less' : 'Read more'}
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {cast.length > 0 && (
               <div className="movie-cast-list">
                 <span className="meta-label block" style={{ marginTop: '16px', marginBottom: '12px' }}>Cast</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', maxHeight: '350px', overflowY: 'auto', paddingRight: '4px' }}>
                   {cast.map((actor, idx) => (
-                    <div 
-                      key={actor.nodeId || actor.data?.id || idx} 
-                      className="result clickable" 
+                    <div
+                      key={actor.nodeId || actor.data?.id || idx}
+                      className="result clickable"
                       style={{ cursor: 'pointer' }}
                       onClick={() => handleSelectNode(actor.nodeId)}
                       onMouseEnter={() => setHoveredNodeId && setHoveredNodeId(actor.nodeId)}
@@ -349,8 +691,8 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                       const movieNodeId = getMovieNodeId(movie);
                       const isAvailable = Boolean(movieNodeId);
                       return (
-                        <div 
-                          key={movie.movie_id || movie.id || idx} 
+                        <div
+                          key={movie.movie_id || movie.id || idx}
                           className={`result ${isAvailable ? 'clickable' : ''}`}
                           style={{ cursor: isAvailable ? 'pointer' : 'default', opacity: isAvailable ? 1 : 0.6 }}
                           onClick={() => isAvailable && handleSelectNode(movieNodeId)}
@@ -372,32 +714,7 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
         {type === 'director' && (
           <div className="meta-list">
             {/* Interactive Graph Action Controls */}
-            <div className="graph-action-bar">
-              <button 
-                className="graph-action-btn primary" 
-                onClick={fitNetworkInView} 
-                title="Fit and frame director and all movies on graph"
-              >
-                <Maximize2 size={13} />
-                <span>Fit Network</span>
-              </button>
-              <button 
-                className="graph-action-btn" 
-                onClick={centerDirector} 
-                title="Zoom camera to director node"
-              >
-                <Focus size={13} />
-                <span>Center</span>
-              </button>
-              <button 
-                className={`graph-action-btn ${castNetworkMode ? 'active' : ''}`} 
-                onClick={() => setCastNetworkMode && setCastNetworkMode(!castNetworkMode)} 
-                title={castNetworkMode ? "Cast network active. Click to show movies only." : "Click to show full cast network on graph."}
-              >
-                <Network size={13} />
-                <span>{castNetworkMode ? 'Cast Web: ON' : 'Cast Web: OFF'}</span>
-              </button>
-            </div>
+
 
             <div className="meta-item">
               <span className="meta-label">Debut Era</span>
@@ -425,8 +742,8 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                       const movieNodeId = getMovieNodeId(movie);
                       const isAvailable = Boolean(movieNodeId);
                       return (
-                        <div 
-                          key={movie.movie_id || movie.id || idx} 
+                        <div
+                          key={movie.movie_id || movie.id || idx}
                           className={`result ${isAvailable ? 'clickable' : ''}`}
                           style={{ cursor: isAvailable ? 'pointer' : 'default', opacity: isAvailable ? 1 : 0.6 }}
                           onClick={() => isAvailable && handleSelectNode(movieNodeId)}
