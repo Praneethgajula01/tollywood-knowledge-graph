@@ -111,9 +111,27 @@ export async function loadGraphData() {
   const movieMap = new Map();
   movies.forEach(m => movieMap.set(m.id, m));
 
-  const genreColors = {
-    'Action': '#8c1c13', 'Comedy': '#bf4342', 'Romance': '#e7d7c1',
-    'Drama': '#1d4e89', 'Thriller': '#735751', 'Horror': '#ff9505', 'Family': '#ffb627',
+  const genrePriority = [
+    ['Horror', '#7c2d12'],
+    ['Science Fiction', '#6d28d9'],
+    ['Fantasy', '#6d28d9'],
+    ['Mystery', '#0f766e'],
+    ['Thriller', '#0f766e'],
+    ['Crime', '#334155'],
+    ['Comedy', '#ea580c'],
+    ['Romance', '#be185d'],
+    ['Family', '#15803d'],
+    ['Animation', '#15803d'],
+    ['Action', '#b91c1c'],
+    ['Drama', '#1d4ed8'],
+  ];
+
+  const getMovieGenreColor = (genres) => {
+    if (!Array.isArray(genres) || genres.length === 0) return '#6b7280';
+    for (const [genre, color] of genrePriority) {
+      if (genres.includes(genre)) return color;
+    }
+    return '#6b7280';
   };
 
   // --- ADD MOVIE NODES ---
@@ -124,7 +142,7 @@ export async function loadGraphData() {
     const baseSize = 1.5;
     const nodeSize = baseSize + (Math.sqrt(popularity) / 3);
 
-    const movieColor = movie.genres && movie.genres[0] ? (genreColors[movie.genres[0]] || '#fca5a5') : '#fbd38d';
+    const movieColor = getMovieGenreColor(movie.genres);
 
     // Top = Early Release Year (1930s), Bottom = Recent Release Year (2020s)
     const movieY = (2030 - year) * 1800 + (Math.random() - 0.5) * 1200;
@@ -170,7 +188,7 @@ export async function loadGraphData() {
       }
     });
 
-    const actorColor = topGenre ? (genreColors[topGenre] || '#c4a6fb') : '#c4a6fb';
+    const actorColor = topGenre ? getMovieGenreColor([topGenre]) : '#c4a6fb';
 
     // Calculate DOB (Date of Birth / Birth Year)
     const knownDob = KNOWN_DOBS[actor.name] || (actor.name ? KNOWN_DOBS[actor.name.trim()] : null);

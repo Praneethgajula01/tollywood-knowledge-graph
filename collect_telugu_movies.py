@@ -251,6 +251,8 @@ def build_dataset():
             "vote_average": m.get("vote_average"),
             "vote_count": m.get("vote_count"),
             "popularity": m.get("popularity"),
+            "revenue": m.get("revenue") or 0,
+            "budget": m.get("budget") or 0,
             "poster_path": m.get("poster_path"),
             "overview": m.get("overview"),
             "imdb_id": (m.get("external_ids") or {}).get("imdb_id"),

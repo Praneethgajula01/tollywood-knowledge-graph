@@ -7,10 +7,11 @@ import { loadGraphData } from './data/parser';
 import Sidebar from './components/Sidebar';
 import SearchBar from './components/SearchBar';
 import YearTimelineFilter, { MIN_YEAR, MAX_YEAR } from './components/YearTimelineFilter';
+import GenreFilter from './components/GenreFilter';
 
 import DobScale from './components/DobScale';
 
-const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelectedNode, setIsLoading, setSigmaInstance, castNetworkMode = true, yearRange }) => {
+const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelectedNode, setIsLoading, setSigmaInstance, castNetworkMode = true, yearRange, selectedGenres = [] }) => {
   const loadGraph = useLoadGraph();
   const sigma = useSigma();
   const registerEvents = useRegisterEvents();
@@ -60,14 +61,18 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
     if (!graph) return;
 
     const isYearFiltered = Boolean(yearRange && (yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR));
+    const isGenreFiltered = selectedGenres.length > 0;
+    const isFiltered = isYearFiltered || isGenreFiltered;
     let visibleNodes = null;
-    if (isYearFiltered) {
+    if (isFiltered) {
       visibleNodes = new Set();
-      const [minY, maxY] = yearRange;
+      const [minY, maxY] = yearRange || [MIN_YEAR, MAX_YEAR];
       graph.forEachNode((node, attrs) => {
         if (attrs.nodeType === 'movie') {
           const y = attrs.data?.year;
-          if (y && y >= minY && y <= maxY) {
+          const yearOk = !isYearFiltered || (y && y >= minY && y <= maxY);
+          const genreOk = !isGenreFiltered || (Array.isArray(attrs.data?.genres) && attrs.data.genres.some((g) => selectedGenres.includes(g)));
+          if (yearOk && genreOk) {
             visibleNodes.add(node);
             graph.forEachNeighbor(node, (nbr) => visibleNodes.add(nbr));
           }
@@ -78,7 +83,7 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
     const activeNodeId = hoveredNodeId || selectedNodeId;
 
     if (!activeNodeId) {
-      if (!isYearFiltered) {
+      if (!isFiltered) {
         sigma.setSetting("nodeReducer", null);
         sigma.setSetting("edgeReducer", null);
       } else {
@@ -332,7 +337,7 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
       }
       return res;
     });
-  }, [hoveredNodeId, selectedNodeId, sigma, castNetworkMode, yearRange]);
+  }, [hoveredNodeId, selectedNodeId, sigma, castNetworkMode, yearRange, selectedGenres]);
 
   useEffect(() => {
     const graph = sigma.getGraph();
@@ -340,14 +345,15 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
 
     const camera = sigma.getCamera();
     const isYearFiltered = Boolean(yearRange && (yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR));
+    const isGenreFiltered = selectedGenres.length > 0;
 
-    if (!isYearFiltered) {
+    if (!isYearFiltered && !isGenreFiltered) {
       const initialCamera = sigma.getSetting("initialCameraState") || { x: 0.5, y: 0.5, ratio: 1 };
       camera.animate(initialCamera, { duration: 350 });
       return;
     }
 
-    const [minYYear, maxYYear] = yearRange;
+    const [minYYear, maxYYear] = yearRange || [MIN_YEAR, MAX_YEAR];
     const visibleNodes = new Set();
     let fullMinX = Infinity, fullMaxX = -Infinity, fullMinY = Infinity, fullMaxY = -Infinity;
 
@@ -362,7 +368,9 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
       }
       if (attrs.nodeType === 'movie') {
         const y = attrs.data?.year;
-        if (y && y >= minYYear && y <= maxYYear) {
+        const yearOk = !isYearFiltered || (y && y >= minYYear && y <= maxYYear);
+        const genreOk = !isGenreFiltered || (Array.isArray(attrs.data?.genres) && attrs.data.genres.some((g) => selectedGenres.includes(g)));
+        if (yearOk && genreOk) {
           visibleNodes.add(node);
           graph.forEachNeighbor(node, (nbr) => visibleNodes.add(nbr));
         }
@@ -394,7 +402,7 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
     const ratio = Math.min(Math.max(Math.max(spanX, spanY) * 1.15, 0.08), 1.0);
 
     camera.animate({ x: cx, y: cy, ratio }, { duration: 350 });
-  }, [yearRange, sigma]);
+  }, [yearRange, selectedGenres, sigma]);
 
   return null;
 };
@@ -476,6 +484,7 @@ function App() {
   const [leftOpen, setLeftOpen] = useState(true);
   const [rightOpen, setRightOpen] = useState(true);
   const [yearRange, setYearRange] = useState([MIN_YEAR, MAX_YEAR]);
+  const [selectedGenres, setSelectedGenres] = useState([]);
 
   return (
     <>
@@ -499,6 +508,10 @@ function App() {
               isLoading={isLoading}
               yearRange={yearRange}
               setYearRange={setYearRange}
+            />
+            <GenreFilter
+              selectedGenres={selectedGenres}
+              setSelectedGenres={setSelectedGenres}
             />
           </div>
         </aside>
@@ -525,6 +538,7 @@ function App() {
               setSigmaInstance={setSigmaInstance}
               castNetworkMode={castNetworkMode}
               yearRange={yearRange}
+              selectedGenres={selectedGenres}
             />
             <DobScale />
           </SigmaContainer>
@@ -541,6 +555,7 @@ function App() {
             castNetworkMode={castNetworkMode}
             setCastNetworkMode={setCastNetworkMode}
             yearRange={yearRange}
+            selectedGenres={selectedGenres}
             isLoading={isLoading}
           />
         </aside>

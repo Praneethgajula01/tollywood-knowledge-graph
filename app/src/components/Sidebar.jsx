@@ -21,6 +21,14 @@ function loadReviews() {
   return reviewsPromise;
 }
 
+function formatCurrency(amount) {
+  if (!amount || amount <= 0) return null;
+  if (amount >= 1e9) return `$${(amount / 1e9).toFixed(2)}B`;
+  if (amount >= 1e6) return `$${(amount / 1e6).toFixed(1)}M`;
+  if (amount >= 1e3) return `$${(amount / 1e3).toFixed(0)}K`;
+  return `$${amount.toLocaleString()}`;
+}
+
 function getWatchVerdict(voteAverage, voteCount) {
   if (!voteAverage || !voteCount || voteCount < 10) {
     return { label: 'Not Enough Votes', color: '#8b949e' };
@@ -37,7 +45,7 @@ function getWatchVerdict(voteAverage, voteCount) {
   return { label: 'Skip / Niche', color: '#f85149' };
 }
 
-const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaInstance, castNetworkMode = true, setCastNetworkMode, yearRange, isLoading }) => {
+const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaInstance, castNetworkMode = true, setCastNetworkMode, yearRange, selectedGenres = [], isLoading }) => {
   const [nodeData, setNodeData] = useState(null);
   const [cast, setCast] = useState([]);
   const [movieDirectors, setMovieDirectors] = useState([]);
@@ -267,6 +275,7 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
     let ratingSum = 0;
     let ratedCount = 0;
     let topMovie = null;
+    let topBoxOfficeMovie = null;
 
     graph.forEachNode((node, attrs) => {
       if (attrs.nodeType === 'director') {
@@ -280,6 +289,10 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
       if (attrs.nodeType !== 'movie') return;
       const y = attrs.data?.year;
       if (!y || y < startYear || y > endYear) return;
+      if (selectedGenres.length > 0) {
+        const mGenres = attrs.data?.genres || [];
+        if (!mGenres.some((g) => selectedGenres.includes(g))) return;
+      }
 
       movieCount += 1;
       yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
@@ -295,6 +308,11 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
         if (!topMovie || va > topMovie.vote_average || (va === topMovie.vote_average && vc > topMovie.vote_count)) {
           topMovie = { nodeId: node, label: attrs.label, year: y, vote_average: va, vote_count: vc };
         }
+      }
+
+      const rev = attrs.data?.revenue || 0;
+      if (rev > 0 && (!topBoxOfficeMovie || rev > topBoxOfficeMovie.revenue)) {
+        topBoxOfficeMovie = { nodeId: node, label: attrs.label, year: y, revenue: rev };
       }
 
       graph.forEachNeighbor(node, (nbr) => {
@@ -348,8 +366,9 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
       topActor: topActorInEra,
       topDirector: topDirectorInEra,
       topMovie,
+      topBoxOfficeMovie,
     };
-  }, [sigmaInstance, isLoading, yearRange]);
+  }, [sigmaInstance, isLoading, yearRange, selectedGenres]);
 
   if (!nodeData) {
     if (!eraStats) {
@@ -459,6 +478,19 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                     {topMovieVerdict.label}
                   </span>
                 )}
+              </span>
+            </div>
+          )}
+          {eraStats.topBoxOfficeMovie && (
+            <div
+              className="result clickable"
+              style={{ cursor: 'pointer' }}
+              onClick={() => handleSelectNode(eraStats.topBoxOfficeMovie.nodeId)}
+              title="Click to view movie on graph"
+            >
+              <span className="title">Highest Box Office: {eraStats.topBoxOfficeMovie.label}</span>
+              <span className="sub">
+                {eraStats.topBoxOfficeMovie.year} • {formatCurrency(eraStats.topBoxOfficeMovie.revenue)}
               </span>
             </div>
           )}
@@ -586,6 +618,12 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                 </div>
               );
             })()}
+            {data.revenue > 0 && (
+              <div className="meta-item">
+                <span className="meta-label">Box Office</span>
+                <span className="meta-value">{formatCurrency(data.revenue)}</span>
+              </div>
+            )}
             {data.overview && (
               <div className="overview-container">
                 <span className="meta-label block">Overview</span>
