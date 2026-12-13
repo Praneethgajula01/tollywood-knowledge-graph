@@ -843,7 +843,7 @@
         "movie_id": 1807399,
         "title": "Bazaaru Rowdy",
         "year": 1988,
-        "popularity": 1.0333,
+        "popularity": 1.1016,
         "vote_average": 0.0,
         "poster_path": "/w4pI6XcGcmCEFJ9xqbDIhsgKhRL.jpg"
       },
@@ -1096,7 +1096,7 @@
         "poster_path": "/7z8o2HedVdkcqKFRM4VQHXBSh4X.jpg"
       }
     ],
-    "popularity": 62.67,
+    "popularity": 62.73,
     "vote_count": 84
   },
   {
@@ -1345,7 +1345,7 @@
         "movie_id": 1766554,
         "title": "Justice Chakravarthy",
         "year": 1984,
-        "popularity": 0.7471,
+        "popularity": 0.6053,
         "vote_average": 0.0,
         "poster_path": "/4enSJpMjA9TcYSIwslRbw64fE50.jpg"
       },
@@ -1502,7 +1502,7 @@
         "poster_path": "/2RvWB2QMKQaC8kHYdW8t5NnVDrc.jpg"
       }
     ],
-    "popularity": 39.86,
+    "popularity": 39.72,
     "vote_count": 45
   },
   {
@@ -1583,7 +1583,7 @@
         "movie_id": 77802,
         "title": "Kathi Kantha Rao",
         "year": 2010,
-        "popularity": 4.0956,
+        "popularity": 4.7017,
         "vote_average": 4.8,
         "poster_path": "/lN305RUQgzKycvtZCyYturoQUB7.jpg"
       },
@@ -1884,7 +1884,7 @@
         "poster_path": "/djaVtZiwCDqPah4yHKdrLR4zCF9.jpg"
       }
     ],
-    "popularity": 47.4,
+    "popularity": 48.0,
     "vote_count": 123
   },
   {
@@ -3731,7 +3731,7 @@
         "movie_id": 1783970,
         "title": "Balaraju Katha",
         "year": 1970,
-        "popularity": 0.4151,
+        "popularity": 0.3648,
         "vote_average": 0.0,
         "poster_path": null
       },
@@ -3752,7 +3752,7 @@
         "poster_path": "/86vS2GwflNRX0CWki3Kfa9WC4QI.jpg"
       }
     ],
-    "popularity": 30.59,
+    "popularity": 30.54,
     "vote_count": 44
   },
   {
@@ -6084,20 +6084,20 @@
         "poster_path": null
       },
       {
-        "movie_id": 1788575,
-        "title": "Captain Krishna",
-        "year": 1979,
-        "popularity": 0.7162,
-        "vote_average": 0.0,
-        "poster_path": null
-      },
-      {
         "movie_id": 1269739,
         "title": "Yugandhar",
         "year": 1979,
         "popularity": 0.688,
         "vote_average": 8.0,
         "poster_path": "/auXXXyQxqspsHNryKiwPZEidsEQ.jpg"
+      },
+      {
+        "movie_id": 1788575,
+        "title": "Captain Krishna",
+        "year": 1979,
+        "popularity": 0.6544,
+        "vote_average": 0.0,
+        "poster_path": null
       },
       {
         "movie_id": 331529,
@@ -6140,7 +6140,7 @@
         "poster_path": "/guyIQXXNAAX1msnsN0d8F453AA.jpg"
       }
     ],
-    "popularity": 18.41,
+    "popularity": 18.35,
     "vote_count": 13
   },
   {
@@ -9633,7 +9633,7 @@
         "movie_id": 1743495,
         "title": "Gillikajjalu",
         "year": 1998,
-        "popularity": 2.3578,
+        "popularity": 2.8492,
         "vote_average": 0.0,
         "poster_path": "/sJBpH4JJTpOQcmCUmkF8Aj0vDfh.jpg"
       },
@@ -9646,7 +9646,7 @@
         "poster_path": "/np2Y8Tp7YxUypC7CY49sdigQkGj.jpg"
       }
     ],
-    "popularity": 16.48,
+    "popularity": 16.97,
     "vote_count": 22
   },
   {
@@ -15063,7 +15063,7 @@
         "movie_id": 996745,
         "title": "Maa Nanna Naxalite",
         "year": 2022,
-        "popularity": 0.4648,
+        "popularity": 0.4029,
         "vote_average": 7.0,
         "poster_path": "/uiPbzoyhAcFiSmRoezLxv8BJGqZ.jpg"
       },
@@ -15116,7 +15116,7 @@
         "poster_path": "/wBipmnY8TgeLR9HeUAcpBPGNY8q.jpg"
       }
     ],
-    "popularity": 7.12,
+    "popularity": 7.05,
     "vote_count": 11
   },
   {
@@ -15489,12 +15489,12 @@
         "movie_id": 1861908,
         "title": "KVN Telugu Production No. 3",
         "year": 2013,
-        "popularity": 0.3089,
+        "popularity": 0.2751,
         "vote_average": 0.0,
         "poster_path": "/k6RskOu1xTL8YS7Z8khbjdzVExV.jpg"
       }
     ],
-    "popularity": 10.94,
+    "popularity": 10.9,
     "vote_count": 25
   },
   {
@@ -22356,116 +22356,6 @@
     "vote_count": 4
   },
   {
-    "id": 3081442,
-    "name": "Poorvaaj",
-    "profile_path": null,
-    "gender": "male",
-    "movie_count": 5,
-    "debut_year": 2013,
-    "latest_year": 2026,
-    "top_genres": [
-      "Thriller",
-      "Science Fiction",
-      "Horror"
-    ],
-    "top_actors": [
-      {
-        "id": 3083028,
-        "name": "Archana Ananth",
-        "count": 3
-      },
-      {
-        "id": 4399276,
-        "name": "Jyoti Poorvaj",
-        "count": 3
-      },
-      {
-        "id": 518545,
-        "name": "Arvind Krishna",
-        "count": 2
-      },
-      {
-        "id": 4399274,
-        "name": "Manish Gilada",
-        "count": 2
-      },
-      {
-        "id": 3081442,
-        "name": "Poorvaaj",
-        "count": 2
-      },
-      {
-        "id": 3950150,
-        "name": "Keshav Rajpantula",
-        "count": 1
-      },
-      {
-        "id": 4399254,
-        "name": "Kasi Raju",
-        "count": 1
-      },
-      {
-        "id": 450954,
-        "name": "Suman Shetty",
-        "count": 1
-      },
-      {
-        "id": 4399256,
-        "name": "Soni Srivastava",
-        "count": 1
-      },
-      {
-        "id": 4399259,
-        "name": "Srihari Udayagiri",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1688459,
-        "title": "KillR",
-        "year": 2026,
-        "popularity": 1.2898,
-        "vote_average": 0.0,
-        "poster_path": null
-      },
-      {
-        "movie_id": 1862769,
-        "title": "KilleR",
-        "year": 2026,
-        "popularity": 0.2292,
-        "vote_average": 0.0,
-        "poster_path": "/qCNlb53qFxIG1tgKtqM2y5zWaBL.jpg"
-      },
-      {
-        "movie_id": 1095565,
-        "title": "Maataraani Mounamidhi",
-        "year": 2023,
-        "popularity": 1.1469,
-        "vote_average": 0.0,
-        "poster_path": "/wq62QUSBhd5Ym9eiMjxmUPDQUXi.jpg"
-      },
-      {
-        "movie_id": 826694,
-        "title": "Shukra",
-        "year": 2021,
-        "popularity": 1.429,
-        "vote_average": 1.0,
-        "poster_path": "/fkqwXMuIO7OEoYrZG0G9IydCb9.jpg"
-      },
-      {
-        "movie_id": 1210461,
-        "title": "A Masterpiece",
-        "year": 2013,
-        "popularity": 0.5782,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 4.67,
-    "vote_count": 1
-  },
-  {
     "id": 93194,
     "name": "K. S. Ravikumar",
     "profile_path": "/8dUdM3sFvL4aXnDtLJJCkDMNEbo.jpg",
@@ -22574,6 +22464,116 @@
     ],
     "popularity": 4.67,
     "vote_count": 16
+  },
+  {
+    "id": 3081442,
+    "name": "Poorvaaj",
+    "profile_path": null,
+    "gender": "male",
+    "movie_count": 5,
+    "debut_year": 2013,
+    "latest_year": 2026,
+    "top_genres": [
+      "Thriller",
+      "Science Fiction",
+      "Horror"
+    ],
+    "top_actors": [
+      {
+        "id": 3083028,
+        "name": "Archana Ananth",
+        "count": 3
+      },
+      {
+        "id": 4399276,
+        "name": "Jyoti Poorvaj",
+        "count": 3
+      },
+      {
+        "id": 518545,
+        "name": "Arvind Krishna",
+        "count": 2
+      },
+      {
+        "id": 4399274,
+        "name": "Manish Gilada",
+        "count": 2
+      },
+      {
+        "id": 3081442,
+        "name": "Poorvaaj",
+        "count": 2
+      },
+      {
+        "id": 3950150,
+        "name": "Keshav Rajpantula",
+        "count": 1
+      },
+      {
+        "id": 4399254,
+        "name": "Kasi Raju",
+        "count": 1
+      },
+      {
+        "id": 450954,
+        "name": "Suman Shetty",
+        "count": 1
+      },
+      {
+        "id": 4399256,
+        "name": "Soni Srivastava",
+        "count": 1
+      },
+      {
+        "id": 4399259,
+        "name": "Srihari Udayagiri",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1688459,
+        "title": "KillR",
+        "year": 2026,
+        "popularity": 1.2898,
+        "vote_average": 0.0,
+        "poster_path": null
+      },
+      {
+        "movie_id": 1862769,
+        "title": "KilleR",
+        "year": 2026,
+        "popularity": 0.2064,
+        "vote_average": 0.0,
+        "poster_path": "/qCNlb53qFxIG1tgKtqM2y5zWaBL.jpg"
+      },
+      {
+        "movie_id": 1095565,
+        "title": "Maataraani Mounamidhi",
+        "year": 2023,
+        "popularity": 1.1469,
+        "vote_average": 0.0,
+        "poster_path": "/wq62QUSBhd5Ym9eiMjxmUPDQUXi.jpg"
+      },
+      {
+        "movie_id": 826694,
+        "title": "Shukra",
+        "year": 2021,
+        "popularity": 1.429,
+        "vote_average": 1.0,
+        "poster_path": "/fkqwXMuIO7OEoYrZG0G9IydCb9.jpg"
+      },
+      {
+        "movie_id": 1210461,
+        "title": "A Masterpiece",
+        "year": 2013,
+        "popularity": 0.5782,
+        "vote_average": 0.0,
+        "poster_path": null
+      }
+    ],
+    "popularity": 4.65,
+    "vote_count": 1
   },
   {
     "id": 237706,
@@ -34156,6 +34156,100 @@
     "vote_count": 1
   },
   {
+    "id": 1107258,
+    "name": "B.V. Ramana",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 3,
+    "debut_year": 1998,
+    "latest_year": 2008,
+    "top_genres": [
+      "Action",
+      "Romance",
+      "Thriller"
+    ],
+    "top_actors": [
+      {
+        "id": 589654,
+        "name": "Ali",
+        "count": 2
+      },
+      {
+        "id": 213428,
+        "name": "Sunil Varma",
+        "count": 2
+      },
+      {
+        "id": 85684,
+        "name": "Ashish Vidhyarthi",
+        "count": 2
+      },
+      {
+        "id": 591153,
+        "name": "Raghu Babu",
+        "count": 2
+      },
+      {
+        "id": 565890,
+        "name": "Tanikella Bharani",
+        "count": 2
+      },
+      {
+        "id": 237325,
+        "name": "T. Gopichand",
+        "count": 1
+      },
+      {
+        "id": 238006,
+        "name": "Bhavana",
+        "count": 1
+      },
+      {
+        "id": 146937,
+        "name": "Sayaji Shinde",
+        "count": 1
+      },
+      {
+        "id": 586625,
+        "name": "Ajay",
+        "count": 1
+      },
+      {
+        "id": 213431,
+        "name": "Supreet",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 137472,
+        "title": "Ontari",
+        "year": 2008,
+        "popularity": 0.7108,
+        "vote_average": 5.5,
+        "poster_path": "/wL1uVEhm76UQwvg3m68A5fzB4yu.jpg"
+      },
+      {
+        "movie_id": 528613,
+        "title": "Gowri",
+        "year": 2004,
+        "popularity": 0.7868,
+        "vote_average": 6.0,
+        "poster_path": "/aVngkPeAqFSAkzHbHcdfUQcg1mg.jpg"
+      },
+      {
+        "movie_id": 1775517,
+        "title": "Paape Naa Pranam",
+        "year": 1998,
+        "popularity": 1.1392,
+        "vote_average": 0.0,
+        "poster_path": "/9lwgOjeN7Cg3vnDQ1RTLT7US5Yl.jpg"
+      }
+    ],
+    "popularity": 2.64,
+    "vote_count": 5
+  },
+  {
     "id": 2914872,
     "name": "Anand Chandra",
     "profile_path": null,
@@ -34399,100 +34493,6 @@
     ],
     "popularity": 2.6,
     "vote_count": 7
-  },
-  {
-    "id": 1107258,
-    "name": "B.V. Ramana",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 3,
-    "debut_year": 1998,
-    "latest_year": 2008,
-    "top_genres": [
-      "Action",
-      "Romance",
-      "Thriller"
-    ],
-    "top_actors": [
-      {
-        "id": 589654,
-        "name": "Ali",
-        "count": 2
-      },
-      {
-        "id": 213428,
-        "name": "Sunil Varma",
-        "count": 2
-      },
-      {
-        "id": 85684,
-        "name": "Ashish Vidhyarthi",
-        "count": 2
-      },
-      {
-        "id": 591153,
-        "name": "Raghu Babu",
-        "count": 2
-      },
-      {
-        "id": 565890,
-        "name": "Tanikella Bharani",
-        "count": 2
-      },
-      {
-        "id": 237325,
-        "name": "T. Gopichand",
-        "count": 1
-      },
-      {
-        "id": 238006,
-        "name": "Bhavana",
-        "count": 1
-      },
-      {
-        "id": 146937,
-        "name": "Sayaji Shinde",
-        "count": 1
-      },
-      {
-        "id": 586625,
-        "name": "Ajay",
-        "count": 1
-      },
-      {
-        "id": 213431,
-        "name": "Supreet",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 137472,
-        "title": "Ontari",
-        "year": 2008,
-        "popularity": 0.7108,
-        "vote_average": 5.5,
-        "poster_path": "/wL1uVEhm76UQwvg3m68A5fzB4yu.jpg"
-      },
-      {
-        "movie_id": 528613,
-        "title": "Gowri",
-        "year": 2004,
-        "popularity": 0.7868,
-        "vote_average": 6.0,
-        "poster_path": "/aVngkPeAqFSAkzHbHcdfUQcg1mg.jpg"
-      },
-      {
-        "movie_id": 1775517,
-        "title": "Paape Naa Pranam",
-        "year": 1998,
-        "popularity": 1.0931,
-        "vote_average": 0.0,
-        "poster_path": "/9lwgOjeN7Cg3vnDQ1RTLT7US5Yl.jpg"
-      }
-    ],
-    "popularity": 2.59,
-    "vote_count": 5
   },
   {
     "id": 2876495,
@@ -36839,12 +36839,12 @@
         "movie_id": 1790220,
         "title": "Lucha Productions Prod. #2",
         "year": 2013,
-        "popularity": 0.0252,
+        "popularity": 0.0506,
         "vote_average": 0.0,
         "poster_path": "/pBKeRfcbygJwCSfqx47YSpeewVa.jpg"
       }
     ],
-    "popularity": 1.33,
+    "popularity": 1.35,
     "vote_count": 0
   },
   {
@@ -36954,7 +36954,7 @@
         "movie_id": 1799790,
         "title": "Into the Abyss Act : II",
         "year": 2026,
-        "popularity": 0.0639,
+        "popularity": 0.219,
         "vote_average": 0.0,
         "poster_path": "/phSyGFVVhcWUhWWT6uQdlnrql8S.jpg"
       },
@@ -36962,7 +36962,7 @@
         "movie_id": 1798433,
         "title": "Into the Abyss Act : I",
         "year": 2026,
-        "popularity": 0.0235,
+        "popularity": 0.0169,
         "vote_average": 0.0,
         "poster_path": "/9oMgRKkXdnYil9WHMtPUd1OQLfP.jpg"
       },
@@ -36975,7 +36975,7 @@
         "poster_path": "/pNA4TEjIZThqvuysGizGrHWkJBY.jpg"
       }
     ],
-    "popularity": 0.1,
+    "popularity": 0.25,
     "vote_count": 0
   },
   {
@@ -38659,92 +38659,6 @@
     "vote_count": 3
   },
   {
-    "id": 3914853,
-    "name": "Vishvak Khanderao",
-    "profile_path": "/tBw4gKXJmHwwgsInNKVpV7pBrCL.jpg",
-    "gender": "unknown",
-    "movie_count": 2,
-    "debut_year": 2021,
-    "latest_year": 2026,
-    "top_genres": [
-      "Drama",
-      "Family",
-      "Comedy"
-    ],
-    "top_actors": [
-      {
-        "id": 1142829,
-        "name": "Nivetha Thomas",
-        "count": 1
-      },
-      {
-        "id": 2558323,
-        "name": "Thiruveer Reddy",
-        "count": 1
-      },
-      {
-        "id": 1430792,
-        "name": "Hari Teja",
-        "count": 1
-      },
-      {
-        "id": 3280222,
-        "name": "Goparaju Ramana",
-        "count": 1
-      },
-      {
-        "id": 1124946,
-        "name": "Viji Chandrasekhar",
-        "count": 1
-      },
-      {
-        "id": 559738,
-        "name": "Rajeev Kanakala",
-        "count": 1
-      },
-      {
-        "id": 3081341,
-        "name": "Viraj Ashwin",
-        "count": 1
-      },
-      {
-        "id": 585388,
-        "name": "Rajshri Nair",
-        "count": 1
-      },
-      {
-        "id": 237678,
-        "name": "Aishwarya Bhaskaran",
-        "count": 1
-      },
-      {
-        "id": 3747369,
-        "name": "Manika Chikkala",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1737773,
-        "title": "Srimathi",
-        "year": 2026,
-        "popularity": 2.205,
-        "vote_average": 0.0,
-        "poster_path": "/9InqxdLj1dPNosFTzBTnLnfeB49.jpg"
-      },
-      {
-        "movie_id": 850166,
-        "title": "Skylab",
-        "year": 2021,
-        "popularity": 1.7685,
-        "vote_average": 8.167,
-        "poster_path": "/sSUECai0cxOWRcd27icDhJpXQCq.jpg"
-      }
-    ],
-    "popularity": 3.97,
-    "vote_count": 6
-  },
-  {
     "id": 5904561,
     "name": "Mahesh Babu P",
     "profile_path": "/9AfHeV6IFrYfebI7JQ7F3un989T.jpg",
@@ -39816,6 +39730,92 @@
     ],
     "popularity": 3.62,
     "vote_count": 0
+  },
+  {
+    "id": 3914853,
+    "name": "Vishvak Khanderao",
+    "profile_path": "/tBw4gKXJmHwwgsInNKVpV7pBrCL.jpg",
+    "gender": "unknown",
+    "movie_count": 2,
+    "debut_year": 2021,
+    "latest_year": 2026,
+    "top_genres": [
+      "Drama",
+      "Family",
+      "Comedy"
+    ],
+    "top_actors": [
+      {
+        "id": 1142829,
+        "name": "Nivetha Thomas",
+        "count": 1
+      },
+      {
+        "id": 2558323,
+        "name": "Thiruveer Reddy",
+        "count": 1
+      },
+      {
+        "id": 1430792,
+        "name": "Hari Teja",
+        "count": 1
+      },
+      {
+        "id": 3280222,
+        "name": "Goparaju Ramana",
+        "count": 1
+      },
+      {
+        "id": 1124946,
+        "name": "Viji Chandrasekhar",
+        "count": 1
+      },
+      {
+        "id": 559738,
+        "name": "Rajeev Kanakala",
+        "count": 1
+      },
+      {
+        "id": 3081341,
+        "name": "Viraj Ashwin",
+        "count": 1
+      },
+      {
+        "id": 585388,
+        "name": "Rajshri Nair",
+        "count": 1
+      },
+      {
+        "id": 237678,
+        "name": "Aishwarya Bhaskaran",
+        "count": 1
+      },
+      {
+        "id": 3747369,
+        "name": "Manika Chikkala",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1737773,
+        "title": "Srimathi",
+        "year": 2026,
+        "popularity": 1.8505,
+        "vote_average": 0.0,
+        "poster_path": "/9InqxdLj1dPNosFTzBTnLnfeB49.jpg"
+      },
+      {
+        "movie_id": 850166,
+        "title": "Skylab",
+        "year": 2021,
+        "popularity": 1.7685,
+        "vote_average": 8.167,
+        "poster_path": "/sSUECai0cxOWRcd27icDhJpXQCq.jpg"
+      }
+    ],
+    "popularity": 3.62,
+    "vote_count": 6
   },
   {
     "id": 6068288,
@@ -46837,90 +46837,6 @@
     "vote_count": 7
   },
   {
-    "id": 6360131,
-    "name": "Durga Nageswara Rao",
-    "profile_path": null,
-    "gender": "male",
-    "movie_count": 2,
-    "debut_year": 1980,
-    "latest_year": 1980,
-    "top_genres": [
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 584685,
-        "name": "Allu Ramalingaiah",
-        "count": 2
-      },
-      {
-        "id": 586627,
-        "name": "Chandra Mohan",
-        "count": 1
-      },
-      {
-        "id": 1661817,
-        "name": "Madhu Malini",
-        "count": 1
-      },
-      {
-        "id": 552991,
-        "name": "Kaikala Satyanarayana",
-        "count": 1
-      },
-      {
-        "id": 584281,
-        "name": "Ashwini",
-        "count": 1
-      },
-      {
-        "id": 584834,
-        "name": "Ranganath",
-        "count": 1
-      },
-      {
-        "id": 544983,
-        "name": "Charu Haasan",
-        "count": 1
-      },
-      {
-        "id": 584682,
-        "name": "Murali Mohan",
-        "count": 1
-      },
-      {
-        "id": 584386,
-        "name": "Sujatha",
-        "count": 1
-      },
-      {
-        "id": 584684,
-        "name": "Rao Gopal Rao",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1734850,
-        "title": "Pasidi Moggalu",
-        "year": 1980,
-        "popularity": 1.3236,
-        "vote_average": 0.0,
-        "poster_path": null
-      },
-      {
-        "movie_id": 1803629,
-        "title": "Pasupu Parani",
-        "year": 1980,
-        "popularity": 0.7252,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 2.05,
-    "vote_count": 0
-  },
-  {
     "id": 2581874,
     "name": "Ramesh Kadumula",
     "profile_path": null,
@@ -47435,6 +47351,90 @@
     ],
     "popularity": 1.97,
     "vote_count": 1
+  },
+  {
+    "id": 6360131,
+    "name": "Durga Nageswara Rao",
+    "profile_path": null,
+    "gender": "male",
+    "movie_count": 2,
+    "debut_year": 1980,
+    "latest_year": 1980,
+    "top_genres": [
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 584685,
+        "name": "Allu Ramalingaiah",
+        "count": 2
+      },
+      {
+        "id": 586627,
+        "name": "Chandra Mohan",
+        "count": 1
+      },
+      {
+        "id": 1661817,
+        "name": "Madhu Malini",
+        "count": 1
+      },
+      {
+        "id": 552991,
+        "name": "Kaikala Satyanarayana",
+        "count": 1
+      },
+      {
+        "id": 584281,
+        "name": "Ashwini",
+        "count": 1
+      },
+      {
+        "id": 584834,
+        "name": "Ranganath",
+        "count": 1
+      },
+      {
+        "id": 544983,
+        "name": "Charu Haasan",
+        "count": 1
+      },
+      {
+        "id": 584682,
+        "name": "Murali Mohan",
+        "count": 1
+      },
+      {
+        "id": 584386,
+        "name": "Sujatha",
+        "count": 1
+      },
+      {
+        "id": 584684,
+        "name": "Rao Gopal Rao",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1734850,
+        "title": "Pasidi Moggalu",
+        "year": 1980,
+        "popularity": 1.3236,
+        "vote_average": 0.0,
+        "poster_path": null
+      },
+      {
+        "movie_id": 1803629,
+        "title": "Pasupu Parani",
+        "year": 1980,
+        "popularity": 0.6454,
+        "vote_average": 0.0,
+        "poster_path": null
+      }
+    ],
+    "popularity": 1.97,
+    "vote_count": 0
   },
   {
     "id": 2008661,
@@ -49570,62 +49570,6 @@
     "vote_count": 2
   },
   {
-    "id": 2677421,
-    "name": "Aryan Gowra",
-    "profile_path": null,
-    "gender": "male",
-    "movie_count": 2,
-    "debut_year": 2013,
-    "latest_year": 2021,
-    "top_genres": [
-      "Romance",
-      "Horror",
-      "Fantasy"
-    ],
-    "top_actors": [
-      {
-        "id": 2677421,
-        "name": "Aryan Gowra",
-        "count": 2
-      },
-      {
-        "id": 2417850,
-        "name": "Dhivya",
-        "count": 1
-      },
-      {
-        "id": 2180455,
-        "name": "Rajsekhar Aningi",
-        "count": 1
-      },
-      {
-        "id": 2968317,
-        "name": "Gowtham Avula",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 794362,
-        "title": "G-Zombie",
-        "year": 2021,
-        "popularity": 1.0048,
-        "vote_average": 5.6,
-        "poster_path": "/wkugO5QrnKB3sJsl41Gg913BCsD.jpg"
-      },
-      {
-        "movie_id": 1780081,
-        "title": "Jaan",
-        "year": 2013,
-        "popularity": 0.7016,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 1.71,
-    "vote_count": 47
-  },
-  {
     "id": 1107250,
     "name": "VR Pratap",
     "profile_path": null,
@@ -50799,6 +50743,62 @@
     ],
     "popularity": 1.58,
     "vote_count": 16
+  },
+  {
+    "id": 2677421,
+    "name": "Aryan Gowra",
+    "profile_path": null,
+    "gender": "male",
+    "movie_count": 2,
+    "debut_year": 2013,
+    "latest_year": 2021,
+    "top_genres": [
+      "Romance",
+      "Horror",
+      "Fantasy"
+    ],
+    "top_actors": [
+      {
+        "id": 2677421,
+        "name": "Aryan Gowra",
+        "count": 2
+      },
+      {
+        "id": 2417850,
+        "name": "Dhivya",
+        "count": 1
+      },
+      {
+        "id": 2180455,
+        "name": "Rajsekhar Aningi",
+        "count": 1
+      },
+      {
+        "id": 2968317,
+        "name": "Gowtham Avula",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 794362,
+        "title": "G-Zombie",
+        "year": 2021,
+        "popularity": 1.0048,
+        "vote_average": 5.6,
+        "poster_path": "/wkugO5QrnKB3sJsl41Gg913BCsD.jpg"
+      },
+      {
+        "movie_id": 1780081,
+        "title": "Jaan",
+        "year": 2013,
+        "popularity": 0.5741,
+        "vote_average": 0.0,
+        "poster_path": null
+      }
+    ],
+    "popularity": 1.58,
+    "vote_count": 47
   },
   {
     "id": 1141308,
@@ -52042,6 +52042,73 @@
     "vote_count": 1
   },
   {
+    "id": 2123951,
+    "name": "Ramana Salwa",
+    "profile_path": "/qREzuSqLzflpLYyqwv9f3arPg50.jpg",
+    "gender": "unknown",
+    "movie_count": 2,
+    "debut_year": 2011,
+    "latest_year": 2016,
+    "top_genres": [],
+    "top_actors": [
+      {
+        "id": 1668464,
+        "name": "Nandamuri Taraka Ratna",
+        "count": 1
+      },
+      {
+        "id": 130111,
+        "name": "Nassar",
+        "count": 1
+      },
+      {
+        "id": 1107011,
+        "name": "Panchi Bora",
+        "count": 1
+      },
+      {
+        "id": 824710,
+        "name": "Varun Sandesh",
+        "count": 1
+      },
+      {
+        "id": 565890,
+        "name": "Tanikella Bharani",
+        "count": 1
+      },
+      {
+        "id": 148052,
+        "name": "M. S. Narayana",
+        "count": 1
+      },
+      {
+        "id": 1168141,
+        "name": "Suma Bhattacharya",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1771255,
+        "title": "Evaru...?",
+        "year": 2016,
+        "popularity": 0.7906,
+        "vote_average": 0.0,
+        "poster_path": "/gxkTtqhi8JhGIP0bwNYnV6c9brr.jpg"
+      },
+      {
+        "movie_id": 99352,
+        "title": "Kudirithe Kappu Coffee",
+        "year": 2011,
+        "popularity": 0.606,
+        "vote_average": 10.0,
+        "poster_path": "/yBZ80o8Sir5NenosOXnKepdP5Jd.jpg"
+      }
+    ],
+    "popularity": 1.4,
+    "vote_count": 1
+  },
+  {
     "id": 5043556,
     "name": "K. Hemambaradhara Rao",
     "profile_path": null,
@@ -52467,6 +52534,90 @@
     ],
     "popularity": 1.38,
     "vote_count": 3
+  },
+  {
+    "id": 5454251,
+    "name": "Ganga Saptasikhara",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 2,
+    "debut_year": 2025,
+    "latest_year": 2025,
+    "top_genres": [
+      "Comedy"
+    ],
+    "top_actors": [
+      {
+        "id": 2381326,
+        "name": "Adhire Abhi",
+        "count": 1
+      },
+      {
+        "id": 5454252,
+        "name": "Swathi Mandal",
+        "count": 1
+      },
+      {
+        "id": 5454253,
+        "name": "Chathrapathi Shekar",
+        "count": 1
+      },
+      {
+        "id": 5454254,
+        "name": "Chandra Subbagari",
+        "count": 1
+      },
+      {
+        "id": 5454255,
+        "name": "Venkat Duggireddy USA",
+        "count": 1
+      },
+      {
+        "id": 545595,
+        "name": "Rajendra Prasad",
+        "count": 1
+      },
+      {
+        "id": 3699711,
+        "name": "Sareeh Far",
+        "count": 1
+      },
+      {
+        "id": 2069183,
+        "name": "Roll Rida",
+        "count": 1
+      },
+      {
+        "id": 2306706,
+        "name": "Gemini Suresh",
+        "count": 1
+      },
+      {
+        "id": 5454255,
+        "name": "Venkat Duggireddy",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1772184,
+        "title": "Panchali Panchabhartruka",
+        "year": 2025,
+        "popularity": 0.8822,
+        "vote_average": 0.0,
+        "poster_path": null
+      },
+      {
+        "movie_id": 1485316,
+        "title": "The Devil's Chair",
+        "year": 2025,
+        "popularity": 0.49,
+        "vote_average": 0.0,
+        "poster_path": "/sV4kaBYqOr4CqOBlNDyCJ0mE5ZB.jpg"
+      }
+    ],
+    "popularity": 1.37,
+    "vote_count": 0
   },
   {
     "id": 1123287,
@@ -53178,73 +53329,6 @@
     "vote_count": 2
   },
   {
-    "id": 2123951,
-    "name": "Ramana Salwa",
-    "profile_path": "/qREzuSqLzflpLYyqwv9f3arPg50.jpg",
-    "gender": "unknown",
-    "movie_count": 2,
-    "debut_year": 2011,
-    "latest_year": 2016,
-    "top_genres": [],
-    "top_actors": [
-      {
-        "id": 1668464,
-        "name": "Nandamuri Taraka Ratna",
-        "count": 1
-      },
-      {
-        "id": 130111,
-        "name": "Nassar",
-        "count": 1
-      },
-      {
-        "id": 1107011,
-        "name": "Panchi Bora",
-        "count": 1
-      },
-      {
-        "id": 824710,
-        "name": "Varun Sandesh",
-        "count": 1
-      },
-      {
-        "id": 565890,
-        "name": "Tanikella Bharani",
-        "count": 1
-      },
-      {
-        "id": 148052,
-        "name": "M. S. Narayana",
-        "count": 1
-      },
-      {
-        "id": 1168141,
-        "name": "Suma Bhattacharya",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1771255,
-        "title": "Evaru...?",
-        "year": 2016,
-        "popularity": 0.5929,
-        "vote_average": 0.0,
-        "poster_path": "/gxkTtqhi8JhGIP0bwNYnV6c9brr.jpg"
-      },
-      {
-        "movie_id": 99352,
-        "title": "Kudirithe Kappu Coffee",
-        "year": 2011,
-        "popularity": 0.606,
-        "vote_average": 10.0,
-        "poster_path": "/yBZ80o8Sir5NenosOXnKepdP5Jd.jpg"
-      }
-    ],
-    "popularity": 1.2,
-    "vote_count": 1
-  },
-  {
     "id": 1030713,
     "name": "K. B. Nagabhushanam",
     "profile_path": null,
@@ -53499,90 +53583,6 @@
     ],
     "popularity": 1.14,
     "vote_count": 2
-  },
-  {
-    "id": 5454251,
-    "name": "Ganga Saptasikhara",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 2,
-    "debut_year": 2025,
-    "latest_year": 2025,
-    "top_genres": [
-      "Comedy"
-    ],
-    "top_actors": [
-      {
-        "id": 2381326,
-        "name": "Adhire Abhi",
-        "count": 1
-      },
-      {
-        "id": 5454252,
-        "name": "Swathi Mandal",
-        "count": 1
-      },
-      {
-        "id": 5454253,
-        "name": "Chathrapathi Shekar",
-        "count": 1
-      },
-      {
-        "id": 5454254,
-        "name": "Chandra Subbagari",
-        "count": 1
-      },
-      {
-        "id": 5454255,
-        "name": "Venkat Duggireddy USA",
-        "count": 1
-      },
-      {
-        "id": 545595,
-        "name": "Rajendra Prasad",
-        "count": 1
-      },
-      {
-        "id": 3699711,
-        "name": "Sareeh Far",
-        "count": 1
-      },
-      {
-        "id": 2069183,
-        "name": "Roll Rida",
-        "count": 1
-      },
-      {
-        "id": 2306706,
-        "name": "Gemini Suresh",
-        "count": 1
-      },
-      {
-        "id": 5454255,
-        "name": "Venkat Duggireddy",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1772184,
-        "title": "Panchali Panchabhartruka",
-        "year": 2025,
-        "popularity": 0.6422,
-        "vote_average": 0.0,
-        "poster_path": null
-      },
-      {
-        "movie_id": 1485316,
-        "title": "The Devil's Chair",
-        "year": 2025,
-        "popularity": 0.49,
-        "vote_average": 0.0,
-        "poster_path": "/sV4kaBYqOr4CqOBlNDyCJ0mE5ZB.jpg"
-      }
-    ],
-    "popularity": 1.13,
-    "vote_count": 0
   },
   {
     "id": 5319544,
@@ -53929,6 +53929,61 @@
     "vote_count": 0
   },
   {
+    "id": 5884436,
+    "name": "Sriram Nihar",
+    "profile_path": "/4P8EnbnLd1oHaSXGLi2rZdameCt.jpg",
+    "gender": "male",
+    "movie_count": 2,
+    "debut_year": 2026,
+    "latest_year": 2026,
+    "top_genres": [
+      "Drama",
+      "Mystery"
+    ],
+    "top_actors": [
+      {
+        "id": 6228728,
+        "name": "Sri Raaga Ritika Devabaktuni",
+        "count": 1
+      },
+      {
+        "id": 6228730,
+        "name": "Rishika Dasyam",
+        "count": 1
+      },
+      {
+        "id": 5988323,
+        "name": "Pragna Chilakamarri",
+        "count": 1
+      },
+      {
+        "id": 6709496,
+        "name": "Loka Abhiram",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1699468,
+        "title": "Ela Unnav?",
+        "year": 2026,
+        "popularity": 0.5703,
+        "vote_average": 0.0,
+        "poster_path": "/8Zm8ls3mtyvAC4TjfE0niysmfC8.jpg"
+      },
+      {
+        "movie_id": 1856300,
+        "title": "User 190626",
+        "year": 2026,
+        "popularity": 0.5223,
+        "vote_average": 0.0,
+        "poster_path": "/ihiCE7Od4rrbaXxaJpO64LW33et.jpg"
+      }
+    ],
+    "popularity": 1.09,
+    "vote_count": 0
+  },
+  {
     "id": 3896539,
     "name": "Sanjeeva",
     "profile_path": null,
@@ -54229,61 +54284,6 @@
         "popularity": 0.4041,
         "vote_average": 0.0,
         "poster_path": "/nchwU7yUTeAsMF43ffKG9VLaYkc.jpg"
-      }
-    ],
-    "popularity": 0.99,
-    "vote_count": 0
-  },
-  {
-    "id": 5884436,
-    "name": "Sriram Nihar",
-    "profile_path": "/4P8EnbnLd1oHaSXGLi2rZdameCt.jpg",
-    "gender": "male",
-    "movie_count": 2,
-    "debut_year": 2026,
-    "latest_year": 2026,
-    "top_genres": [
-      "Drama",
-      "Mystery"
-    ],
-    "top_actors": [
-      {
-        "id": 6228728,
-        "name": "Sri Raaga Ritika Devabaktuni",
-        "count": 1
-      },
-      {
-        "id": 6228730,
-        "name": "Rishika Dasyam",
-        "count": 1
-      },
-      {
-        "id": 5988323,
-        "name": "Pragna Chilakamarri",
-        "count": 1
-      },
-      {
-        "id": 6709496,
-        "name": "Loka Abhiram",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1699468,
-        "title": "Ela Unnav?",
-        "year": 2026,
-        "popularity": 0.5703,
-        "vote_average": 0.0,
-        "poster_path": "/8Zm8ls3mtyvAC4TjfE0niysmfC8.jpg"
-      },
-      {
-        "movie_id": 1856300,
-        "title": "User 190626",
-        "year": 2026,
-        "popularity": 0.4215,
-        "vote_average": 0.0,
-        "poster_path": "/ihiCE7Od4rrbaXxaJpO64LW33et.jpg"
       }
     ],
     "popularity": 0.99,
@@ -54916,7 +54916,7 @@
         "movie_id": 1778375,
         "title": "Alexa! Turn on the Lights.",
         "year": 2026,
-        "popularity": 0.0489,
+        "popularity": 0.0483,
         "vote_average": 0.0,
         "poster_path": "/eo8i9Y7HuFzVi7ra7FfoyAGil5t.jpg"
       },
@@ -55633,6 +55633,84 @@
     "vote_count": 6
   },
   {
+    "id": 6566975,
+    "name": "Srikar Nayan G",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2026,
+    "latest_year": 2026,
+    "top_genres": [
+      "Comedy",
+      "Drama",
+      "Family"
+    ],
+    "top_actors": [
+      {
+        "id": 5250826,
+        "name": "G Rohan Roy",
+        "count": 1
+      },
+      {
+        "id": 2933407,
+        "name": "Vasuki Anand",
+        "count": 1
+      },
+      {
+        "id": 4512098,
+        "name": "Ramana Bhargava",
+        "count": 1
+      },
+      {
+        "id": 6566985,
+        "name": "Mahesh Chintala",
+        "count": 1
+      },
+      {
+        "id": 215912,
+        "name": "Harsha Vardhan",
+        "count": 1
+      },
+      {
+        "id": 584418,
+        "name": "Jayasudha",
+        "count": 1
+      },
+      {
+        "id": 559738,
+        "name": "Rajeev Kanakala",
+        "count": 1
+      },
+      {
+        "id": 3205305,
+        "name": "Harshini Koduru",
+        "count": 1
+      },
+      {
+        "id": 6566993,
+        "name": "Khushi Soni",
+        "count": 1
+      },
+      {
+        "id": 4934769,
+        "name": "Arundev Pothula",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1803837,
+        "title": "Summer Holidays",
+        "year": 2026,
+        "popularity": 3.6293,
+        "vote_average": 8.0,
+        "poster_path": "/cud7NYBCaB5nmljeBGGPnrjYlMj.jpg"
+      }
+    ],
+    "popularity": 3.63,
+    "vote_count": 1
+  },
+  {
     "id": 6379736,
     "name": "RAJESH KARNA",
     "profile_path": null,
@@ -55828,84 +55906,6 @@
     ],
     "popularity": 3.44,
     "vote_count": 2
-  },
-  {
-    "id": 6566975,
-    "name": "Srikar Nayan G",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2026,
-    "latest_year": 2026,
-    "top_genres": [
-      "Comedy",
-      "Drama",
-      "Family"
-    ],
-    "top_actors": [
-      {
-        "id": 5250826,
-        "name": "G Rohan Roy",
-        "count": 1
-      },
-      {
-        "id": 2933407,
-        "name": "Vasuki Anand",
-        "count": 1
-      },
-      {
-        "id": 4512098,
-        "name": "Ramana Bhargava",
-        "count": 1
-      },
-      {
-        "id": 6566985,
-        "name": "Mahesh Chintala",
-        "count": 1
-      },
-      {
-        "id": 215912,
-        "name": "Harsha Vardhan",
-        "count": 1
-      },
-      {
-        "id": 584418,
-        "name": "Jayasudha",
-        "count": 1
-      },
-      {
-        "id": 559738,
-        "name": "Rajeev Kanakala",
-        "count": 1
-      },
-      {
-        "id": 3205305,
-        "name": "Harshini Koduru",
-        "count": 1
-      },
-      {
-        "id": 6566993,
-        "name": "Khushi Soni",
-        "count": 1
-      },
-      {
-        "id": 4934769,
-        "name": "Arundev Pothula",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1803837,
-        "title": "Summer Holidays",
-        "year": 2026,
-        "popularity": 3.3397,
-        "vote_average": 0.0,
-        "poster_path": "/cud7NYBCaB5nmljeBGGPnrjYlMj.jpg"
-      }
-    ],
-    "popularity": 3.34,
-    "vote_count": 0
   },
   {
     "id": 2203276,
@@ -63053,6 +63053,83 @@
     ],
     "popularity": 1.84,
     "vote_count": 13
+  },
+  {
+    "id": 6714080,
+    "name": "Akki Viswanadha Reddy",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2026,
+    "latest_year": 2026,
+    "top_genres": [
+      "Action",
+      "Thriller"
+    ],
+    "top_actors": [
+      {
+        "id": 2310871,
+        "name": "Nihal Kodhaty",
+        "count": 1
+      },
+      {
+        "id": 2549809,
+        "name": "Surya Srinivas",
+        "count": 1
+      },
+      {
+        "id": 5551861,
+        "name": "Harshitha Bandlamuri",
+        "count": 1
+      },
+      {
+        "id": 6117439,
+        "name": "Sreesha Nulu",
+        "count": 1
+      },
+      {
+        "id": 1060295,
+        "name": "Kamal Kamaraju",
+        "count": 1
+      },
+      {
+        "id": 2696353,
+        "name": "Srikanth Iyengar",
+        "count": 1
+      },
+      {
+        "id": 3325187,
+        "name": "Vadlamani Srinivas",
+        "count": 1
+      },
+      {
+        "id": 2131567,
+        "name": "Vinod Sagar",
+        "count": 1
+      },
+      {
+        "id": 1429158,
+        "name": "Diksha Panth",
+        "count": 1
+      },
+      {
+        "id": 2520756,
+        "name": "Raj Tirandasu",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1772558,
+        "title": "Secret Soldier",
+        "year": 2026,
+        "popularity": 1.841,
+        "vote_average": 0.0,
+        "poster_path": "/5TxV3jkw5ILJMuyR7APFV39iOiF.jpg"
+      }
+    ],
+    "popularity": 1.84,
+    "vote_count": 0
   },
   {
     "id": 2190922,
@@ -73423,6 +73500,83 @@
     "vote_count": 0
   },
   {
+    "id": 1037352,
+    "name": "D. V. Narasa Raju",
+    "profile_path": null,
+    "gender": "male",
+    "movie_count": 1,
+    "debut_year": 1986,
+    "latest_year": 1986,
+    "top_genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 545595,
+        "name": "Rajendra Prasad",
+        "count": 1
+      },
+      {
+        "id": 584670,
+        "name": "Nutan Prasad",
+        "count": 1
+      },
+      {
+        "id": 584623,
+        "name": "Rama Prabha",
+        "count": 1
+      },
+      {
+        "id": 584249,
+        "name": "Nagesh",
+        "count": 1
+      },
+      {
+        "id": 1335722,
+        "name": "Padmanabham",
+        "count": 1
+      },
+      {
+        "id": 1335296,
+        "name": "Suthi Velu",
+        "count": 1
+      },
+      {
+        "id": 1289120,
+        "name": "Shankar Melkote",
+        "count": 1
+      },
+      {
+        "id": 2026457,
+        "name": "Mada Venkateswara Rao",
+        "count": 1
+      },
+      {
+        "id": 589654,
+        "name": "Ali",
+        "count": 1
+      },
+      {
+        "id": 1661889,
+        "name": "Potti Prasad",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1788736,
+        "title": "Karu Diddina Kapuram",
+        "year": 1986,
+        "popularity": 1.3326,
+        "vote_average": 0.0,
+        "poster_path": null
+      }
+    ],
+    "popularity": 1.33,
+    "vote_count": 0
+  },
+  {
     "id": 6716485,
     "name": "Sai Baba",
     "profile_path": null,
@@ -74905,83 +75059,6 @@
         "popularity": 1.28,
         "vote_average": 0.0,
         "poster_path": "/11cc1Q7VTGAgbPT9C69LL3eveFN.jpg"
-      }
-    ],
-    "popularity": 1.28,
-    "vote_count": 0
-  },
-  {
-    "id": 6714080,
-    "name": "Akki Viswanadha Reddy",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2026,
-    "latest_year": 2026,
-    "top_genres": [
-      "Action",
-      "Thriller"
-    ],
-    "top_actors": [
-      {
-        "id": 2310871,
-        "name": "Nihal Kodhaty",
-        "count": 1
-      },
-      {
-        "id": 2549809,
-        "name": "Surya Srinivas",
-        "count": 1
-      },
-      {
-        "id": 5551861,
-        "name": "Harshitha Bandlamuri",
-        "count": 1
-      },
-      {
-        "id": 6117439,
-        "name": "Sreesha Nulu",
-        "count": 1
-      },
-      {
-        "id": 1060295,
-        "name": "Kamal Kamaraju",
-        "count": 1
-      },
-      {
-        "id": 2696353,
-        "name": "Srikanth Iyengar",
-        "count": 1
-      },
-      {
-        "id": 3325187,
-        "name": "Vadlamani Srinivas",
-        "count": 1
-      },
-      {
-        "id": 2131567,
-        "name": "Vinod Sagar",
-        "count": 1
-      },
-      {
-        "id": 1429158,
-        "name": "Diksha Panth",
-        "count": 1
-      },
-      {
-        "id": 2520756,
-        "name": "Raj Tirandasu",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1772558,
-        "title": "Secret Soldier",
-        "year": 2026,
-        "popularity": 1.2838,
-        "vote_average": 0.0,
-        "poster_path": "/5TxV3jkw5ILJMuyR7APFV39iOiF.jpg"
       }
     ],
     "popularity": 1.28,
@@ -76916,83 +76993,6 @@
         "title": "Gossip",
         "year": 2026,
         "popularity": 1.2032,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 1.2,
-    "vote_count": 0
-  },
-  {
-    "id": 1037352,
-    "name": "D. V. Narasa Raju",
-    "profile_path": null,
-    "gender": "male",
-    "movie_count": 1,
-    "debut_year": 1986,
-    "latest_year": 1986,
-    "top_genres": [
-      "Comedy",
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 545595,
-        "name": "Rajendra Prasad",
-        "count": 1
-      },
-      {
-        "id": 584670,
-        "name": "Nutan Prasad",
-        "count": 1
-      },
-      {
-        "id": 584623,
-        "name": "Rama Prabha",
-        "count": 1
-      },
-      {
-        "id": 584249,
-        "name": "Nagesh",
-        "count": 1
-      },
-      {
-        "id": 1335722,
-        "name": "Padmanabham",
-        "count": 1
-      },
-      {
-        "id": 1335296,
-        "name": "Suthi Velu",
-        "count": 1
-      },
-      {
-        "id": 1289120,
-        "name": "Shankar Melkote",
-        "count": 1
-      },
-      {
-        "id": 2026457,
-        "name": "Mada Venkateswara Rao",
-        "count": 1
-      },
-      {
-        "id": 589654,
-        "name": "Ali",
-        "count": 1
-      },
-      {
-        "id": 1661889,
-        "name": "Potti Prasad",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1788736,
-        "title": "Karu Diddina Kapuram",
-        "year": 1986,
-        "popularity": 1.1987,
         "vote_average": 0.0,
         "poster_path": null
       }
@@ -90721,6 +90721,53 @@
     "vote_count": 0
   },
   {
+    "id": 6543154,
+    "name": "Rajendra Bala",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2013,
+    "latest_year": 2013,
+    "top_genres": [
+      "Romance",
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 2187317,
+        "name": "Suhas",
+        "count": 1
+      },
+      {
+        "id": 3791747,
+        "name": "Sanjana Krishnamoorthy",
+        "count": 1
+      },
+      {
+        "id": 565890,
+        "name": "Tanikella Bharani",
+        "count": 1
+      },
+      {
+        "id": 1187406,
+        "name": "Karunakaran",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1795084,
+        "title": "Hide & Silk",
+        "year": 2013,
+        "popularity": 0.8759,
+        "vote_average": 0.0,
+        "poster_path": "/9AxFIQIDtnYzqYoWOQXdRQSvsJl.jpg"
+      }
+    ],
+    "popularity": 0.88,
+    "vote_count": 0
+  },
+  {
     "id": 1441727,
     "name": "Kathi Mahesh",
     "profile_path": "/sqbeNvORctlryvVSpmUwGmtblGZ.jpg",
@@ -94185,53 +94232,6 @@
     ],
     "popularity": 0.82,
     "vote_count": 1
-  },
-  {
-    "id": 6543154,
-    "name": "Rajendra Bala",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2013,
-    "latest_year": 2013,
-    "top_genres": [
-      "Romance",
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 2187317,
-        "name": "Suhas",
-        "count": 1
-      },
-      {
-        "id": 3791747,
-        "name": "Sanjana Krishnamoorthy",
-        "count": 1
-      },
-      {
-        "id": 565890,
-        "name": "Tanikella Bharani",
-        "count": 1
-      },
-      {
-        "id": 1187406,
-        "name": "Karunakaran",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1795084,
-        "title": "Hide & Silk",
-        "year": 2013,
-        "popularity": 0.8192,
-        "vote_average": 0.0,
-        "poster_path": "/9AxFIQIDtnYzqYoWOQXdRQSvsJl.jpg"
-      }
-    ],
-    "popularity": 0.82,
-    "vote_count": 0
   },
   {
     "id": 237048,
@@ -97751,6 +97751,68 @@
     ],
     "popularity": 0.76,
     "vote_count": 0
+  },
+  {
+    "id": 552991,
+    "name": "Kaikala Satyanarayana",
+    "profile_path": "/wEw5EQRIi7KLAQWIMlOyHxZxeuy.jpg",
+    "gender": "male",
+    "movie_count": 1,
+    "debut_year": 1978,
+    "latest_year": 1978,
+    "top_genres": [
+      "Drama",
+      "Action"
+    ],
+    "top_actors": [
+      {
+        "id": 1335737,
+        "name": "Krishnam Raju",
+        "count": 1
+      },
+      {
+        "id": 584418,
+        "name": "Jayasudha",
+        "count": 1
+      },
+      {
+        "id": 584409,
+        "name": "Ramakrishna",
+        "count": 1
+      },
+      {
+        "id": 584609,
+        "name": "Jayachitra",
+        "count": 1
+      },
+      {
+        "id": 1034831,
+        "name": "Jamuna",
+        "count": 1
+      },
+      {
+        "id": 584684,
+        "name": "Rao Gopal Rao",
+        "count": 1
+      },
+      {
+        "id": 1661805,
+        "name": "J.V. Ramana Murthi",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1774687,
+        "title": "Katakatala Rudrayya",
+        "year": 1978,
+        "popularity": 0.7609,
+        "vote_average": 8.0,
+        "poster_path": "/2Jgf8ofcKx6Yfa1Iw3ytLprBXQ5.jpg"
+      }
+    ],
+    "popularity": 0.76,
+    "vote_count": 1
   },
   {
     "id": 6564958,
@@ -102376,67 +102438,6 @@
         "popularity": 0.7116,
         "vote_average": 0.0,
         "poster_path": null
-      }
-    ],
-    "popularity": 0.71,
-    "vote_count": 0
-  },
-  {
-    "id": 5728107,
-    "name": "V .T. Thyagarajan",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 1995,
-    "latest_year": 1995,
-    "top_genres": [
-      "Horror"
-    ],
-    "top_actors": [
-      {
-        "id": 6513821,
-        "name": "Raj Kumar",
-        "count": 1
-      },
-      {
-        "id": 586660,
-        "name": "Yamuna",
-        "count": 1
-      },
-      {
-        "id": 2317872,
-        "name": "P. J. Sarma",
-        "count": 1
-      },
-      {
-        "id": 3894641,
-        "name": "Telephone Satyanarayana",
-        "count": 1
-      },
-      {
-        "id": 544889,
-        "name": "Sudha",
-        "count": 1
-      },
-      {
-        "id": 1970723,
-        "name": "P. R. Varalakshmi",
-        "count": 1
-      },
-      {
-        "id": 1670456,
-        "name": "Athili Lakshmi",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1783616,
-        "title": "The Enchanted Banyan Tree",
-        "year": 1995,
-        "popularity": 0.7137,
-        "vote_average": 0.0,
-        "poster_path": "/4rD1OtgkrPCmjn1cTm7x668KrXF.jpg"
       }
     ],
     "popularity": 0.71,
@@ -108577,6 +108578,77 @@
     "vote_count": 1
   },
   {
+    "id": 1574275,
+    "name": "C.V. Reddy",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 1995,
+    "latest_year": 1995,
+    "top_genres": [
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 1333243,
+        "name": "Anand",
+        "count": 1
+      },
+      {
+        "id": 141695,
+        "name": "Kota Srinivasa Rao",
+        "count": 1
+      },
+      {
+        "id": 1314931,
+        "name": "Narra Venkateswara Rao",
+        "count": 1
+      },
+      {
+        "id": 585270,
+        "name": "Chalapathi Rao",
+        "count": 1
+      },
+      {
+        "id": 591151,
+        "name": "Gundu Hanumantha Rao",
+        "count": 1
+      },
+      {
+        "id": 5572196,
+        "name": "Rallapalli",
+        "count": 1
+      },
+      {
+        "id": 5888882,
+        "name": "Kakarala Satyanarayana",
+        "count": 1
+      },
+      {
+        "id": 544987,
+        "name": "Bindu Madhavi",
+        "count": 1
+      },
+      {
+        "id": 3261726,
+        "name": "Meera",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1804525,
+        "title": "Badili",
+        "year": 1995,
+        "popularity": 0.6536,
+        "vote_average": 0.0,
+        "poster_path": null
+      }
+    ],
+    "popularity": 0.65,
+    "vote_count": 0
+  },
+  {
     "id": 6117437,
     "name": "Radhika Jayanthi",
     "profile_path": null,
@@ -112139,6 +112211,67 @@
     "vote_count": 0
   },
   {
+    "id": 5728107,
+    "name": "V .T. Thyagarajan",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 1995,
+    "latest_year": 1995,
+    "top_genres": [
+      "Horror"
+    ],
+    "top_actors": [
+      {
+        "id": 6513821,
+        "name": "Raj Kumar",
+        "count": 1
+      },
+      {
+        "id": 586660,
+        "name": "Yamuna",
+        "count": 1
+      },
+      {
+        "id": 2317872,
+        "name": "P. J. Sarma",
+        "count": 1
+      },
+      {
+        "id": 3894641,
+        "name": "Telephone Satyanarayana",
+        "count": 1
+      },
+      {
+        "id": 544889,
+        "name": "Sudha",
+        "count": 1
+      },
+      {
+        "id": 1970723,
+        "name": "P. R. Varalakshmi",
+        "count": 1
+      },
+      {
+        "id": 1670456,
+        "name": "Athili Lakshmi",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1783616,
+        "title": "The Enchanted Banyan Tree",
+        "year": 1995,
+        "popularity": 0.6118,
+        "vote_average": 0.0,
+        "poster_path": "/4rD1OtgkrPCmjn1cTm7x668KrXF.jpg"
+      }
+    ],
+    "popularity": 0.61,
+    "vote_count": 0
+  },
+  {
     "id": 6554342,
     "name": "MGR Thukaram",
     "profile_path": null,
@@ -113084,68 +113217,6 @@
         "popularity": 0.6039,
         "vote_average": 3.0,
         "poster_path": "/qI9SP3Ao1LoKSmFEoppBCfcNSuv.jpg"
-      }
-    ],
-    "popularity": 0.6,
-    "vote_count": 1
-  },
-  {
-    "id": 552991,
-    "name": "Kaikala Satyanarayana",
-    "profile_path": "/wEw5EQRIi7KLAQWIMlOyHxZxeuy.jpg",
-    "gender": "male",
-    "movie_count": 1,
-    "debut_year": 1978,
-    "latest_year": 1978,
-    "top_genres": [
-      "Drama",
-      "Action"
-    ],
-    "top_actors": [
-      {
-        "id": 1335737,
-        "name": "Krishnam Raju",
-        "count": 1
-      },
-      {
-        "id": 584418,
-        "name": "Jayasudha",
-        "count": 1
-      },
-      {
-        "id": 584409,
-        "name": "Ramakrishna",
-        "count": 1
-      },
-      {
-        "id": 584609,
-        "name": "Jayachitra",
-        "count": 1
-      },
-      {
-        "id": 1034831,
-        "name": "Jamuna",
-        "count": 1
-      },
-      {
-        "id": 584684,
-        "name": "Rao Gopal Rao",
-        "count": 1
-      },
-      {
-        "id": 1661805,
-        "name": "J.V. Ramana Murthi",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1774687,
-        "title": "Katakatala Rudrayya",
-        "year": 1978,
-        "popularity": 0.5985,
-        "vote_average": 8.0,
-        "poster_path": "/2Jgf8ofcKx6Yfa1Iw3ytLprBXQ5.jpg"
       }
     ],
     "popularity": 0.6,
@@ -115773,141 +115844,6 @@
     "vote_count": 0
   },
   {
-    "id": 1574275,
-    "name": "C.V. Reddy",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 1995,
-    "latest_year": 1995,
-    "top_genres": [
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 1333243,
-        "name": "Anand",
-        "count": 1
-      },
-      {
-        "id": 141695,
-        "name": "Kota Srinivasa Rao",
-        "count": 1
-      },
-      {
-        "id": 1314931,
-        "name": "Narra Venkateswara Rao",
-        "count": 1
-      },
-      {
-        "id": 585270,
-        "name": "Chalapathi Rao",
-        "count": 1
-      },
-      {
-        "id": 591151,
-        "name": "Gundu Hanumantha Rao",
-        "count": 1
-      },
-      {
-        "id": 5572196,
-        "name": "Rallapalli",
-        "count": 1
-      },
-      {
-        "id": 5888882,
-        "name": "Kakarala Satyanarayana",
-        "count": 1
-      },
-      {
-        "id": 544987,
-        "name": "Bindu Madhavi",
-        "count": 1
-      },
-      {
-        "id": 3261726,
-        "name": "Meera",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1804525,
-        "title": "Badili",
-        "year": 1995,
-        "popularity": 0.5667,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 0.57,
-    "vote_count": 0
-  },
-  {
-    "id": 6699758,
-    "name": "Sharath Kuppa Kumar",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2026,
-    "latest_year": 2026,
-    "top_genres": [],
-    "top_actors": [
-      {
-        "id": 5439791,
-        "name": "Kajal Choudhary",
-        "count": 1
-      },
-      {
-        "id": 2267812,
-        "name": "Rajath Raghav",
-        "count": 1
-      },
-      {
-        "id": 6699754,
-        "name": "Pharrnitha Rudra Raju",
-        "count": 1
-      },
-      {
-        "id": 4850614,
-        "name": "Hassini Sudhir",
-        "count": 1
-      },
-      {
-        "id": 2306706,
-        "name": "Gemini Suresh",
-        "count": 1
-      },
-      {
-        "id": 6699776,
-        "name": "Benjohn Arumalla",
-        "count": 1
-      },
-      {
-        "id": 1430837,
-        "name": "Gundu Sudarshan",
-        "count": 1
-      },
-      {
-        "id": 5316735,
-        "name": "Srinivas Bhogireddy",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1847783,
-        "title": "Dad's Little Friend",
-        "year": 2026,
-        "popularity": 0.5728,
-        "vote_average": 0.0,
-        "poster_path": "/fgkErrfvcFL9RpSo0moZfDA6pqJ.jpg"
-      }
-    ],
-    "popularity": 0.57,
-    "vote_count": 0
-  },
-  {
     "id": 1267542,
     "name": "Sai Karthik",
     "profile_path": "/wKsLkQ3IeXMKpqdzF45zS8tvJYC.jpg",
@@ -116233,6 +116169,48 @@
         "popularity": 0.5564,
         "vote_average": 0.0,
         "poster_path": "/yNbSJuN0NinJ3IXhxsXR89w9moG.jpg"
+      }
+    ],
+    "popularity": 0.56,
+    "vote_count": 0
+  },
+  {
+    "id": 2399118,
+    "name": "Pranay Rao",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2013,
+    "latest_year": 2013,
+    "top_genres": [
+      "Action",
+      "Comedy"
+    ],
+    "top_actors": [
+      {
+        "id": 3234630,
+        "name": "Sangeeth Shobhan",
+        "count": 1
+      },
+      {
+        "id": 3261854,
+        "name": "Pragati Srivastava",
+        "count": 1
+      },
+      {
+        "id": 1699986,
+        "name": "Vishak Nair",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1862010,
+        "title": "#ShineScreens15",
+        "year": 2013,
+        "popularity": 0.5613,
+        "vote_average": 0.0,
+        "poster_path": "/lbeDnwGhJdUfICBirBJfaEwBPx6.jpg"
       }
     ],
     "popularity": 0.56,
@@ -117455,6 +117433,43 @@
         "popularity": 0.5352,
         "vote_average": 0.0,
         "poster_path": "/1IfFSdWw9hvL0gFKBdGcsQEJwzZ.jpg"
+      }
+    ],
+    "popularity": 0.54,
+    "vote_count": 0
+  },
+  {
+    "id": 230008,
+    "name": "Siddique",
+    "profile_path": "/5wDO6G8Eqq3vrAxOUe0ea2yPd8J.jpg",
+    "gender": "male",
+    "movie_count": 1,
+    "debut_year": 2011,
+    "latest_year": 2011,
+    "top_genres": [
+      "Action",
+      "Comedy"
+    ],
+    "top_actors": [
+      {
+        "id": 1001828,
+        "name": "Nithiin",
+        "count": 1
+      },
+      {
+        "id": 498329,
+        "name": "Meera Chopra",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 82899,
+        "title": "Maaro",
+        "year": 2011,
+        "popularity": 0.539,
+        "vote_average": 0.0,
+        "poster_path": "/ptGYyn35P12Nt9YHSxSSRlhCAb9.jpg"
       }
     ],
     "popularity": 0.54,
@@ -119944,6 +119959,146 @@
     "vote_count": 0
   },
   {
+    "id": 6152705,
+    "name": "Ganga",
+    "profile_path": "/zIviS5golOeS78HMcc9SSVVf9TY.jpg",
+    "gender": "male",
+    "movie_count": 1,
+    "debut_year": 1981,
+    "latest_year": 1981,
+    "top_genres": [
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 1692443,
+        "name": "Arja Janardhana Rao",
+        "count": 1
+      },
+      {
+        "id": 1611653,
+        "name": "Roja Ramani",
+        "count": 1
+      },
+      {
+        "id": 1342994,
+        "name": "Ravikumar",
+        "count": 1
+      },
+      {
+        "id": 585305,
+        "name": "Vennira Aadai Nirmala",
+        "count": 1
+      },
+      {
+        "id": 389667,
+        "name": "Sukumari",
+        "count": 1
+      },
+      {
+        "id": 585056,
+        "name": "Jayamalini",
+        "count": 1
+      },
+      {
+        "id": 994046,
+        "name": "Jyothi Lakshmi",
+        "count": 1
+      },
+      {
+        "id": 4029785,
+        "name": "Halam",
+        "count": 1
+      },
+      {
+        "id": 1126254,
+        "name": "Balan K Nair",
+        "count": 1
+      },
+      {
+        "id": 1332765,
+        "name": "Jose Prakash",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1784891,
+        "title": "Sri Anjaneya Charitra",
+        "year": 1981,
+        "popularity": 0.5022,
+        "vote_average": 0.0,
+        "poster_path": null
+      }
+    ],
+    "popularity": 0.5,
+    "vote_count": 0
+  },
+  {
+    "id": 6699758,
+    "name": "Sharath Kuppa Kumar",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2026,
+    "latest_year": 2026,
+    "top_genres": [],
+    "top_actors": [
+      {
+        "id": 5439791,
+        "name": "Kajal Choudhary",
+        "count": 1
+      },
+      {
+        "id": 2267812,
+        "name": "Rajath Raghav",
+        "count": 1
+      },
+      {
+        "id": 6699754,
+        "name": "Pharrnitha Rudra Raju",
+        "count": 1
+      },
+      {
+        "id": 4850614,
+        "name": "Hassini Sudhir",
+        "count": 1
+      },
+      {
+        "id": 2306706,
+        "name": "Gemini Suresh",
+        "count": 1
+      },
+      {
+        "id": 6699776,
+        "name": "Benjohn Arumalla",
+        "count": 1
+      },
+      {
+        "id": 1430837,
+        "name": "Gundu Sudarshan",
+        "count": 1
+      },
+      {
+        "id": 5316735,
+        "name": "Srinivas Bhogireddy",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1847783,
+        "title": "Dad's Little Friend",
+        "year": 2026,
+        "popularity": 0.5041,
+        "vote_average": 0.0,
+        "poster_path": "/fgkErrfvcFL9RpSo0moZfDA6pqJ.jpg"
+      }
+    ],
+    "popularity": 0.5,
+    "vote_count": 0
+  },
+  {
     "id": 2410880,
     "name": "Chaithanya",
     "profile_path": null,
@@ -120607,6 +120762,65 @@
     "vote_count": 0
   },
   {
+    "id": 2703564,
+    "name": "Sampath Kumar",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2022,
+    "latest_year": 2022,
+    "top_genres": [],
+    "top_actors": [
+      {
+        "id": 2703564,
+        "name": "Sampath Kumar",
+        "count": 1
+      },
+      {
+        "id": 2732304,
+        "name": "Pragya Nayan Sinha",
+        "count": 1
+      },
+      {
+        "id": 1289211,
+        "name": "Ajay Ghosh",
+        "count": 1
+      },
+      {
+        "id": 1430794,
+        "name": "Surya Bhagawan Das",
+        "count": 1
+      },
+      {
+        "id": 1422555,
+        "name": "Fish Venkat",
+        "count": 1
+      },
+      {
+        "id": 2198086,
+        "name": "Laxman Meesala",
+        "count": 1
+      },
+      {
+        "id": 1712424,
+        "name": "Chammak Chandra",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1195333,
+        "title": "Suraapanam",
+        "year": 2022,
+        "popularity": 0.4797,
+        "vote_average": 0.0,
+        "poster_path": "/aAezEnuAbHKCuTZEXQoSUsYDu6w.jpg"
+      }
+    ],
+    "popularity": 0.48,
+    "vote_count": 0
+  },
+  {
     "id": 4609916,
     "name": "Nitin Sri Karthikeya",
     "profile_path": null,
@@ -121099,43 +121313,6 @@
     "vote_count": 1
   },
   {
-    "id": 230008,
-    "name": "Siddique",
-    "profile_path": "/5wDO6G8Eqq3vrAxOUe0ea2yPd8J.jpg",
-    "gender": "male",
-    "movie_count": 1,
-    "debut_year": 2011,
-    "latest_year": 2011,
-    "top_genres": [
-      "Action",
-      "Comedy"
-    ],
-    "top_actors": [
-      {
-        "id": 1001828,
-        "name": "Nithiin",
-        "count": 1
-      },
-      {
-        "id": 498329,
-        "name": "Meera Chopra",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 82899,
-        "title": "Maaro",
-        "year": 2011,
-        "popularity": 0.4798,
-        "vote_average": 0.0,
-        "poster_path": "/ptGYyn35P12Nt9YHSxSSRlhCAb9.jpg"
-      }
-    ],
-    "popularity": 0.48,
-    "vote_count": 0
-  },
-  {
     "id": 3374240,
     "name": "Sesh Karthikeya",
     "profile_path": null,
@@ -121156,65 +121333,6 @@
       }
     ],
     "popularity": 0.48,
-    "vote_count": 0
-  },
-  {
-    "id": 2703564,
-    "name": "Sampath Kumar",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2022,
-    "latest_year": 2022,
-    "top_genres": [],
-    "top_actors": [
-      {
-        "id": 2703564,
-        "name": "Sampath Kumar",
-        "count": 1
-      },
-      {
-        "id": 2732304,
-        "name": "Pragya Nayan Sinha",
-        "count": 1
-      },
-      {
-        "id": 1289211,
-        "name": "Ajay Ghosh",
-        "count": 1
-      },
-      {
-        "id": 1430794,
-        "name": "Surya Bhagawan Das",
-        "count": 1
-      },
-      {
-        "id": 1422555,
-        "name": "Fish Venkat",
-        "count": 1
-      },
-      {
-        "id": 2198086,
-        "name": "Laxman Meesala",
-        "count": 1
-      },
-      {
-        "id": 1712424,
-        "name": "Chammak Chandra",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1195333,
-        "title": "Suraapanam",
-        "year": 2022,
-        "popularity": 0.4669,
-        "vote_average": 0.0,
-        "poster_path": "/aAezEnuAbHKCuTZEXQoSUsYDu6w.jpg"
-      }
-    ],
-    "popularity": 0.47,
     "vote_count": 0
   },
   {
@@ -124121,82 +124239,6 @@
     "vote_count": 0
   },
   {
-    "id": 6152705,
-    "name": "Ganga",
-    "profile_path": "/zIviS5golOeS78HMcc9SSVVf9TY.jpg",
-    "gender": "male",
-    "movie_count": 1,
-    "debut_year": 1981,
-    "latest_year": 1981,
-    "top_genres": [
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 1692443,
-        "name": "Arja Janardhana Rao",
-        "count": 1
-      },
-      {
-        "id": 1611653,
-        "name": "Roja Ramani",
-        "count": 1
-      },
-      {
-        "id": 1342994,
-        "name": "Ravikumar",
-        "count": 1
-      },
-      {
-        "id": 585305,
-        "name": "Vennira Aadai Nirmala",
-        "count": 1
-      },
-      {
-        "id": 389667,
-        "name": "Sukumari",
-        "count": 1
-      },
-      {
-        "id": 585056,
-        "name": "Jayamalini",
-        "count": 1
-      },
-      {
-        "id": 994046,
-        "name": "Jyothi Lakshmi",
-        "count": 1
-      },
-      {
-        "id": 4029785,
-        "name": "Halam",
-        "count": 1
-      },
-      {
-        "id": 1126254,
-        "name": "Balan K Nair",
-        "count": 1
-      },
-      {
-        "id": 1332765,
-        "name": "Jose Prakash",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1784891,
-        "title": "Sri Anjaneya Charitra",
-        "year": 1981,
-        "popularity": 0.4236,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 0.42,
-    "vote_count": 0
-  },
-  {
     "id": 2105880,
     "name": "Vijay Vemuri",
     "profile_path": null,
@@ -126075,48 +126117,6 @@
     "vote_count": 0
   },
   {
-    "id": 2399118,
-    "name": "Pranay Rao",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2013,
-    "latest_year": 2013,
-    "top_genres": [
-      "Action",
-      "Comedy"
-    ],
-    "top_actors": [
-      {
-        "id": 3234630,
-        "name": "Sangeeth Shobhan",
-        "count": 1
-      },
-      {
-        "id": 3261854,
-        "name": "Pragati Srivastava",
-        "count": 1
-      },
-      {
-        "id": 1699986,
-        "name": "Vishak Nair",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1862010,
-        "title": "#ShineScreens15",
-        "year": 2013,
-        "popularity": 0.3816,
-        "vote_average": 0.0,
-        "poster_path": "/lbeDnwGhJdUfICBirBJfaEwBPx6.jpg"
-      }
-    ],
-    "popularity": 0.38,
-    "vote_count": 0
-  },
-  {
     "id": 2696354,
     "name": "Pradeep Maddali",
     "profile_path": null,
@@ -126561,68 +126561,6 @@
     "vote_count": 0
   },
   {
-    "id": 6498566,
-    "name": "Surya Vantipalli",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2025,
-    "latest_year": 2025,
-    "top_genres": [
-      "Family",
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 581097,
-        "name": "Aamani",
-        "count": 1
-      },
-      {
-        "id": 544990,
-        "name": "Pragathi Mahavadi",
-        "count": 1
-      },
-      {
-        "id": 3089945,
-        "name": "Vikas Vasistha",
-        "count": 1
-      },
-      {
-        "id": 4444704,
-        "name": "Karthikeya Dev",
-        "count": 1
-      },
-      {
-        "id": 1751737,
-        "name": "Kedar Shankara",
-        "count": 1
-      },
-      {
-        "id": 1755710,
-        "name": "Naga Mahesh",
-        "count": 1
-      },
-      {
-        "id": 3081342,
-        "name": "Mounika Reddy",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1777502,
-        "title": "Naari: The Women",
-        "year": 2025,
-        "popularity": 0.2594,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 0.26,
-    "vote_count": 0
-  },
-  {
     "id": 6554893,
     "name": "Narthu Chiranjeevi",
     "profile_path": null,
@@ -126682,12 +126620,12 @@
         "movie_id": 1799570,
         "title": "Sugriva",
         "year": 2026,
-        "popularity": 0.2455,
+        "popularity": 0.2354,
         "vote_average": 0.0,
         "poster_path": "/dtnutjXr4bXhwfniuX4jaSholLT.jpg"
       }
     ],
-    "popularity": 0.25,
+    "popularity": 0.24,
     "vote_count": 0
   },
   {
@@ -126753,6 +126691,68 @@
         "popularity": 0.2346,
         "vote_average": 0.0,
         "poster_path": "/A7r3bBTgsiefdPfxpNXgllGcGGw.jpg"
+      }
+    ],
+    "popularity": 0.23,
+    "vote_count": 0
+  },
+  {
+    "id": 6498566,
+    "name": "Surya Vantipalli",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2025,
+    "latest_year": 2025,
+    "top_genres": [
+      "Family",
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 581097,
+        "name": "Aamani",
+        "count": 1
+      },
+      {
+        "id": 544990,
+        "name": "Pragathi Mahavadi",
+        "count": 1
+      },
+      {
+        "id": 3089945,
+        "name": "Vikas Vasistha",
+        "count": 1
+      },
+      {
+        "id": 4444704,
+        "name": "Karthikeya Dev",
+        "count": 1
+      },
+      {
+        "id": 1751737,
+        "name": "Kedar Shankara",
+        "count": 1
+      },
+      {
+        "id": 1755710,
+        "name": "Naga Mahesh",
+        "count": 1
+      },
+      {
+        "id": 3081342,
+        "name": "Mounika Reddy",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1777502,
+        "title": "Naari: The Women",
+        "year": 2025,
+        "popularity": 0.2254,
+        "vote_average": 0.0,
+        "poster_path": null
       }
     ],
     "popularity": 0.23,
@@ -126943,29 +126943,6 @@
         "popularity": 0.1895,
         "vote_average": 0.0,
         "poster_path": "/tuAovdcfc2fcKCrFhnno7otB63Z.jpg"
-      }
-    ],
-    "popularity": 0.19,
-    "vote_count": 0
-  },
-  {
-    "id": 1954434,
-    "name": "Jubith Namradath",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2021,
-    "latest_year": 2021,
-    "top_genres": [],
-    "top_actors": [],
-    "movies": [
-      {
-        "movie_id": 1787635,
-        "title": "Aapahasyam",
-        "year": 2021,
-        "popularity": 0.1855,
-        "vote_average": 0.0,
-        "poster_path": "/sUoedAilGhXmmy6q1cmmtQ3ttR1.jpg"
       }
     ],
     "popularity": 0.19,
@@ -127164,6 +127141,29 @@
     ],
     "popularity": 0.14,
     "vote_count": 1
+  },
+  {
+    "id": 1954434,
+    "name": "Jubith Namradath",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2021,
+    "latest_year": 2021,
+    "top_genres": [],
+    "top_actors": [],
+    "movies": [
+      {
+        "movie_id": 1787635,
+        "title": "Aapahasyam",
+        "year": 2021,
+        "popularity": 0.1426,
+        "vote_average": 0.0,
+        "poster_path": "/sUoedAilGhXmmy6q1cmmtQ3ttR1.jpg"
+      }
+    ],
+    "popularity": 0.14,
+    "vote_count": 0
   },
   {
     "id": 6570317,
@@ -127435,87 +127435,6 @@
     "vote_count": 0
   },
   {
-    "id": 6490520,
-    "name": "Shoyab Motukalla",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2026,
-    "latest_year": 2026,
-    "top_genres": [
-      "Romance",
-      "Drama"
-    ],
-    "top_actors": [
-      {
-        "id": 6490518,
-        "name": "Bhargav Pujyank",
-        "count": 1
-      },
-      {
-        "id": 6490519,
-        "name": "Gayatri pusuluri",
-        "count": 1
-      },
-      {
-        "id": 6490890,
-        "name": "Premchand",
-        "count": 1
-      },
-      {
-        "id": 6490891,
-        "name": "Pallela Harendra",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1774541,
-        "title": "Ms.Rose & Mr.Cane",
-        "year": 2026,
-        "popularity": 0.0675,
-        "vote_average": 0.0,
-        "poster_path": "/1MYJ6p3vgZuxDxvYRPBX4zZvhd7.jpg"
-      }
-    ],
-    "popularity": 0.07,
-    "vote_count": 0
-  },
-  {
-    "id": 6695201,
-    "name": "Ashok Kumar G",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2013,
-    "latest_year": 2013,
-    "top_genres": [],
-    "top_actors": [
-      {
-        "id": 6695201,
-        "name": "Ashok Kumar G",
-        "count": 1
-      },
-      {
-        "id": 6695202,
-        "name": "Radhika Velamuri",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1842631,
-        "title": "Masood khan part-1: The Rage",
-        "year": 2013,
-        "popularity": 0.0661,
-        "vote_average": 0.0,
-        "poster_path": null
-      }
-    ],
-    "popularity": 0.07,
-    "vote_count": 0
-  },
-  {
     "id": 6716591,
     "name": "Harsha S. Reddy",
     "profile_path": null,
@@ -127658,7 +127577,7 @@
         "movie_id": 1778375,
         "title": "Alexa! Turn on the Lights.",
         "year": 2026,
-        "popularity": 0.0489,
+        "popularity": 0.0483,
         "vote_average": 0.0,
         "poster_path": "/eo8i9Y7HuFzVi7ra7FfoyAGil5t.jpg"
       }
@@ -127700,6 +127619,40 @@
         "popularity": 0.0549,
         "vote_average": 0.0,
         "poster_path": "/rGoM2VUyQrW1NVRuZ2Qh2oYUbDf.jpg"
+      }
+    ],
+    "popularity": 0.05,
+    "vote_count": 0
+  },
+  {
+    "id": 6695201,
+    "name": "Ashok Kumar G",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2013,
+    "latest_year": 2013,
+    "top_genres": [],
+    "top_actors": [
+      {
+        "id": 6695201,
+        "name": "Ashok Kumar G",
+        "count": 1
+      },
+      {
+        "id": 6695202,
+        "name": "Radhika Velamuri",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1842631,
+        "title": "Masood khan part-1: The Rage",
+        "year": 2013,
+        "popularity": 0.0477,
+        "vote_average": 0.0,
+        "poster_path": null
       }
     ],
     "popularity": 0.05,
@@ -127764,6 +127717,94 @@
     "vote_count": 0
   },
   {
+    "id": 6490520,
+    "name": "Shoyab Motukalla",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2026,
+    "latest_year": 2026,
+    "top_genres": [
+      "Romance",
+      "Drama"
+    ],
+    "top_actors": [
+      {
+        "id": 6490518,
+        "name": "Bhargav Pujyank",
+        "count": 1
+      },
+      {
+        "id": 6490519,
+        "name": "Gayatri pusuluri",
+        "count": 1
+      },
+      {
+        "id": 6490890,
+        "name": "Premchand",
+        "count": 1
+      },
+      {
+        "id": 6490891,
+        "name": "Pallela Harendra",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1774541,
+        "title": "Ms.Rose & Mr.Cane",
+        "year": 2026,
+        "popularity": 0.0421,
+        "vote_average": 0.0,
+        "poster_path": "/1MYJ6p3vgZuxDxvYRPBX4zZvhd7.jpg"
+      }
+    ],
+    "popularity": 0.04,
+    "vote_count": 0
+  },
+  {
+    "id": 6522539,
+    "name": "Sriram Chowdary",
+    "profile_path": null,
+    "gender": "unknown",
+    "movie_count": 1,
+    "debut_year": 2025,
+    "latest_year": 2025,
+    "top_genres": [
+      "Thriller"
+    ],
+    "top_actors": [
+      {
+        "id": 6522540,
+        "name": "Yaji Suravarapu",
+        "count": 1
+      },
+      {
+        "id": 6522541,
+        "name": "Bhavana Shetty",
+        "count": 1
+      },
+      {
+        "id": 6522542,
+        "name": "Pradeep Kurapati",
+        "count": 1
+      }
+    ],
+    "movies": [
+      {
+        "movie_id": 1787282,
+        "title": "Parinayam",
+        "year": 2025,
+        "popularity": 0.0363,
+        "vote_average": 0.0,
+        "poster_path": "/eajjqt4EY5ovaOorAonhKYkQP6w.jpg"
+      }
+    ],
+    "popularity": 0.04,
+    "vote_count": 0
+  },
+  {
     "id": 6465005,
     "name": "Mogili Nithish Kumar",
     "profile_path": null,
@@ -127806,53 +127847,12 @@
         "movie_id": 1766322,
         "title": "Nishi",
         "year": 2026,
-        "popularity": 0.0219,
+        "popularity": 0.0339,
         "vote_average": 0.0,
         "poster_path": "/6Wt7f9SXjnONJ369gP7UE793eaL.jpg"
       }
     ],
-    "popularity": 0.02,
-    "vote_count": 0
-  },
-  {
-    "id": 6522539,
-    "name": "Sriram Chowdary",
-    "profile_path": null,
-    "gender": "unknown",
-    "movie_count": 1,
-    "debut_year": 2025,
-    "latest_year": 2025,
-    "top_genres": [
-      "Thriller"
-    ],
-    "top_actors": [
-      {
-        "id": 6522540,
-        "name": "Yaji Suravarapu",
-        "count": 1
-      },
-      {
-        "id": 6522541,
-        "name": "Bhavana Shetty",
-        "count": 1
-      },
-      {
-        "id": 6522542,
-        "name": "Pradeep Kurapati",
-        "count": 1
-      }
-    ],
-    "movies": [
-      {
-        "movie_id": 1787282,
-        "title": "Parinayam",
-        "year": 2025,
-        "popularity": 0.0185,
-        "vote_average": 0.0,
-        "poster_path": "/eajjqt4EY5ovaOorAonhKYkQP6w.jpg"
-      }
-    ],
-    "popularity": 0.02,
+    "popularity": 0.03,
     "vote_count": 0
   },
   {
@@ -127918,7 +127918,7 @@
         "movie_id": 1779602,
         "title": "Chachina Cheppanu Cheppina Nammavu",
         "year": 2013,
-        "popularity": 0.0107,
+        "popularity": 0.0088,
         "vote_average": 0.0,
         "poster_path": null
       }
