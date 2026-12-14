@@ -36,8 +36,22 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
           sigma.setSetting("zoomMax", state.ratio);
           sigma.setSetting("initialCameraState", { x: state.x, y: state.y, ratio: state.ratio });
           if (focusRequestedNode) {
-            const point = sigma.getNodeDisplayData(requestedNode);
-            if (point) sigma.getCamera().animate({ x: point.x, y: point.y }, { duration: 350 });
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            graph.forEachNode((_, a) => {
+              if (typeof a.x === 'number' && typeof a.y === 'number') {
+                if (a.x < minX) minX = a.x;
+                if (a.x > maxX) maxX = a.x;
+                if (a.y < minY) minY = a.y;
+                if (a.y > maxY) maxY = a.y;
+              }
+            });
+            const gx = graph.getNodeAttribute(requestedNode, 'x');
+            const gy = graph.getNodeAttribute(requestedNode, 'y');
+            if (typeof gx === 'number' && typeof gy === 'number' && isFinite(minX)) {
+              const cx = (gx - minX) / (maxX - minX || 1);
+              const cy = (gy - minY) / (maxY - minY || 1);
+              sigma.getCamera().animate({ x: cx, y: cy, ratio: 0.25 }, { duration: 350 });
+            }
           }
         }
       }, 100);
@@ -529,7 +543,7 @@ function App() {
   const [yearRange, setYearRange] = useState([MIN_YEAR, MAX_YEAR]);
   const [selectedGenres, setSelectedGenres] = useState([]);
   const [showDirectors, setShowDirectors] = useState(requestedRole === 'director');
-  const [density, setDensity] = useState('light');
+  const [density, setDensity] = useState(requestedNode ? 'full' : 'light');
 
   const cycleDensity = () => {
     setDensity((prev) => (prev === 'light' ? 'medium' : prev === 'medium' ? 'full' : 'light'));
@@ -538,8 +552,8 @@ function App() {
   return (
     <>
       <header>
-        <h1>Telugu Movies Graph</h1>
-        <a className="atlas-home" href="/home">Chitra Atlas home ↗</a>
+        <h1>Telugu Chitram Knowledge Graph</h1>
+        <a className="atlas-home" href="/home">Telugu Chitram home ↗</a>
         <div className="meta">తెలుగు సినిమా… ఒకే గ్రాఫ్లో</div>
       </header>
       <div className="shell">

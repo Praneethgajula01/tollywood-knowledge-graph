@@ -99,7 +99,7 @@ function Header({ path }) {
         <div className="nav-inner">
           <a className="brand" href="/home">
             <img src="/atlas.svg" alt="" />
-            Chitra Atlas
+            Telugu Chitram
           </a>
           <nav aria-label="Primary">
             {[
@@ -525,7 +525,7 @@ export default function Site({ path }) {
   useEffect(() => {
     resolve(path)
       .then((result) => {
-        document.title = result[2] + " · Chitra Atlas";
+        document.title = result[2] + " · Telugu Chitram";
         setState(result);
       })
       .catch(() => setFailed(true));
@@ -561,7 +561,7 @@ export default function Site({ path }) {
       <footer>
         <div>
           <a className="brand" href="/home">
-            Chitra Atlas
+            Telugu Chitram
           </a>
           <p>A Telugu cinema knowledge graph.</p>
         </div>
