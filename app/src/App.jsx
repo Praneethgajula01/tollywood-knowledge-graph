@@ -11,7 +11,9 @@ import GenreFilter from './components/GenreFilter';
 
 import DobScale from './components/DobScale';
 
-const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelectedNode, setIsLoading, setSigmaInstance, castNetworkMode = true, yearRange, selectedGenres = [] }) => {
+const DENSITY_LIMITS = { light: 450, medium: 1200, full: Infinity };
+
+const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelectedNode, isLoading, setIsLoading, setSigmaInstance, castNetworkMode = true, yearRange, selectedGenres = [], showDirectors = false, density = 'light' }) => {
   const loadGraph = useLoadGraph();
   const sigma = useSigma();
   const registerEvents = useRegisterEvents();
@@ -62,38 +64,64 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
 
     const isYearFiltered = Boolean(yearRange && (yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR));
     const isGenreFiltered = selectedGenres.length > 0;
-    const isFiltered = isYearFiltered || isGenreFiltered;
+    const isDensityFiltered = density !== 'full';
+    const isFiltered = isYearFiltered || isGenreFiltered || isDensityFiltered;
+
+    let allowedMovies = null;
+    if (isDensityFiltered) {
+      const limit = DENSITY_LIMITS[density] || 200;
+      const movieList = [];
+      graph.forEachNode((node, attrs) => {
+        if (attrs.nodeType === 'movie') {
+          movieList.push({ node, pop: attrs.data?.popularity || 0 });
+        }
+      });
+      movieList.sort((a, b) => b.pop - a.pop);
+      allowedMovies = new Set(movieList.slice(0, limit).map((m) => m.node));
+    }
+
     let visibleNodes = null;
     if (isFiltered) {
       visibleNodes = new Set();
       const [minY, maxY] = yearRange || [MIN_YEAR, MAX_YEAR];
       graph.forEachNode((node, attrs) => {
         if (attrs.nodeType === 'movie') {
+          if (allowedMovies && !allowedMovies.has(node)) return;
           const y = attrs.data?.year;
           const yearOk = !isYearFiltered || (y && y >= minY && y <= maxY);
           const genreOk = !isGenreFiltered || (Array.isArray(attrs.data?.genres) && attrs.data.genres.some((g) => selectedGenres.includes(g)));
           if (yearOk && genreOk) {
             visibleNodes.add(node);
-            graph.forEachNeighbor(node, (nbr) => visibleNodes.add(nbr));
+            graph.forEachNeighbor(node, (nbr) => {
+              if (showDirectors || graph.getNodeAttribute(nbr, 'nodeType') !== 'director') {
+                visibleNodes.add(nbr);
+              }
+            });
           }
         }
       });
     }
 
+    const isNodeVisible = (node) => {
+      if (!showDirectors && graph.getNodeAttribute(node, 'nodeType') === 'director') return false;
+      if (isFiltered && !visibleNodes.has(node)) return false;
+      return true;
+    };
+
     const activeNodeId = hoveredNodeId || selectedNodeId;
 
     if (!activeNodeId) {
-      if (!isFiltered) {
+      if (!isFiltered && showDirectors) {
         sigma.setSetting("nodeReducer", null);
         sigma.setSetting("edgeReducer", null);
       } else {
         sigma.setSetting("nodeReducer", (node, data) =>
-          visibleNodes.has(node) ? data : { ...data, hidden: true }
+          isNodeVisible(node) ? data : { ...data, hidden: true }
         );
         sigma.setSetting("edgeReducer", (edge, data) => {
           const u = graph.source(edge);
           const v = graph.target(edge);
-          return visibleNodes.has(u) && visibleNodes.has(v) ? data : { ...data, hidden: true };
+          return isNodeVisible(u) && isNodeVisible(v) ? data : { ...data, hidden: true };
         });
       }
       return;
@@ -337,7 +365,7 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
       }
       return res;
     });
-  }, [hoveredNodeId, selectedNodeId, sigma, castNetworkMode, yearRange, selectedGenres]);
+  }, [hoveredNodeId, selectedNodeId, sigma, castNetworkMode, yearRange, selectedGenres, showDirectors, density, isLoading]);
 
   useEffect(() => {
     const graph = sigma.getGraph();
@@ -347,7 +375,7 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
     const isYearFiltered = Boolean(yearRange && (yearRange[0] > MIN_YEAR || yearRange[1] < MAX_YEAR));
     const isGenreFiltered = selectedGenres.length > 0;
 
-    if (!isYearFiltered && !isGenreFiltered) {
+    if (!isYearFiltered && !isGenreFiltered && showDirectors) {
       const initialCamera = sigma.getSetting("initialCameraState") || { x: 0.5, y: 0.5, ratio: 1 };
       camera.animate(initialCamera, { duration: 350 });
       return;
@@ -372,7 +400,11 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
         const genreOk = !isGenreFiltered || (Array.isArray(attrs.data?.genres) && attrs.data.genres.some((g) => selectedGenres.includes(g)));
         if (yearOk && genreOk) {
           visibleNodes.add(node);
-          graph.forEachNeighbor(node, (nbr) => visibleNodes.add(nbr));
+          graph.forEachNeighbor(node, (nbr) => {
+            if (showDirectors || graph.getNodeAttribute(nbr, 'nodeType') !== 'director') {
+              visibleNodes.add(nbr);
+            }
+          });
         }
       }
     });
@@ -402,7 +434,7 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
     const ratio = Math.min(Math.max(Math.max(spanX, spanY) * 1.15, 0.08), 1.0);
 
     camera.animate({ x: cx, y: cy, ratio }, { duration: 350 });
-  }, [yearRange, selectedGenres, sigma]);
+  }, [yearRange, selectedGenres, showDirectors, sigma]);
 
   return null;
 };
@@ -485,6 +517,12 @@ function App() {
   const [rightOpen, setRightOpen] = useState(true);
   const [yearRange, setYearRange] = useState([MIN_YEAR, MAX_YEAR]);
   const [selectedGenres, setSelectedGenres] = useState([]);
+  const [showDirectors, setShowDirectors] = useState(false);
+  const [density, setDensity] = useState('light');
+
+  const cycleDensity = () => {
+    setDensity((prev) => (prev === 'light' ? 'medium' : prev === 'medium' ? 'full' : 'light'));
+  };
 
   return (
     <>
@@ -519,6 +557,64 @@ function App() {
         <div className="toggle-line" onClick={() => setLeftOpen(!leftOpen)} title="Toggle Left Panel"></div>
 
         <main className="stage" id="graphStage">
+          <div
+            style={{
+              position: 'absolute',
+              top: '8px',
+              right: '8px',
+              zIndex: 20,
+              display: 'flex',
+              gap: '6px',
+              alignItems: 'center',
+            }}
+          >
+            <button
+              type="button"
+              onClick={cycleDensity}
+              title="Switch graph density (Light / Medium / Full)"
+              style={{
+                width: 'auto',
+                minHeight: 'unset',
+                lineHeight: 1.2,
+                padding: '3px 7px',
+                borderRadius: '4px',
+                fontSize: '10px',
+                fontWeight: 700,
+                letterSpacing: '0.02em',
+                cursor: 'pointer',
+                background: density === 'full' ? '#6b2d14' : 'rgba(107, 45, 20, 0.72)',
+                border: density === 'full' ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.35)',
+                color: '#ffffff',
+                boxShadow: '0 1px 4px rgba(0, 0, 0, 0.22)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              {`Density: ${density.charAt(0).toUpperCase() + density.slice(1)}`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDirectors((prev) => !prev)}
+              title={showDirectors ? 'Hide director nodes' : 'Show director nodes'}
+              style={{
+                width: 'auto',
+                minHeight: 'unset',
+                lineHeight: 1.2,
+                padding: '3px 7px',
+                borderRadius: '4px',
+                fontSize: '10px',
+                fontWeight: 700,
+                letterSpacing: '0.02em',
+                cursor: 'pointer',
+                background: showDirectors ? '#6b2d14' : 'rgba(107, 45, 20, 0.72)',
+                border: showDirectors ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.35)',
+                color: '#ffffff',
+                boxShadow: '0 1px 4px rgba(0, 0, 0, 0.22)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              {showDirectors ? 'Directors: ON' : 'Directors: OFF'}
+            </button>
+          </div>
           {isLoading && (
             <div className="loading-overlay">
               <div className="spinner"></div>
@@ -534,11 +630,14 @@ function App() {
               hoveredNodeId={hoveredNodeId}
               selectedNodeId={selectedNodeId}
               setSelectedNode={setSelectedNodeId}
+              isLoading={isLoading}
               setIsLoading={setIsLoading}
               setSigmaInstance={setSigmaInstance}
               castNetworkMode={castNetworkMode}
               yearRange={yearRange}
               selectedGenres={selectedGenres}
+              showDirectors={showDirectors}
+              density={density}
             />
             <DobScale />
           </SigmaContainer>

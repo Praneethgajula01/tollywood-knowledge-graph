@@ -29,6 +29,25 @@ function formatCurrency(amount) {
   return `$${amount.toLocaleString()}`;
 }
 
+function getMovieRating(movie) {
+  if (!movie) return { rating: 0, votes: 0, source: null };
+  if (movie.imdb_rating > 0) {
+    return {
+      rating: movie.imdb_rating,
+      votes: movie.imdb_votes || 0,
+      source: 'IMDb',
+    };
+  }
+  if (movie.vote_average > 0) {
+    return {
+      rating: movie.vote_average,
+      votes: movie.vote_count || 0,
+      source: 'TMDB',
+    };
+  }
+  return { rating: 0, votes: 0, source: null };
+}
+
 function getWatchVerdict(voteAverage, voteCount) {
   if (!voteAverage || !voteCount || voteCount < 10) {
     return { label: 'Not Enough Votes', color: '#8b949e' };
@@ -300,13 +319,16 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
       const genres = attrs.data?.genres || [];
       genres.forEach((g) => genreCounts.set(g, (genreCounts.get(g) || 0) + 1));
 
-      const va = attrs.data?.vote_average;
-      const vc = attrs.data?.vote_count || 0;
+      const { rating: va, votes: vc } = getMovieRating(attrs.data);
       if (va > 0 && vc >= 10) {
         ratingSum += va;
         ratedCount += 1;
-        if (!topMovie || va > topMovie.vote_average || (va === topMovie.vote_average && vc > topMovie.vote_count)) {
-          topMovie = { nodeId: node, label: attrs.label, year: y, vote_average: va, vote_count: vc };
+        // Bayesian weighted rating (IMDb Top 250 formula) to prevent low-vote hype from dominating
+        const m = 500;
+        const C = 6.5;
+        const weightedScore = (vc / (vc + m)) * va + (m / (vc + m)) * C;
+        if (!topMovie || weightedScore > topMovie.weightedScore) {
+          topMovie = { nodeId: node, label: attrs.label, year: y, vote_average: va, vote_count: vc, weightedScore };
         }
       }
 
@@ -592,16 +614,18 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
                 <span className="meta-value">{data.genres.join(', ')}</span>
               </div>
             )}
-            {data.vote_average > 0 && (() => {
-              const verdict = getWatchVerdict(data.vote_average, data.vote_count);
+            {(() => {
+              const { rating, votes, source } = getMovieRating(data);
+              if (!rating) return null;
+              const verdict = getWatchVerdict(rating, votes);
               return (
                 <div className="meta-item">
                   <span className="meta-label">Rating</span>
                   <span className="meta-value rating" style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <span>{Number(data.vote_average).toFixed(1)}</span>
-                    {data.vote_count ? (
-                      <span style={{ fontSize: '0.8em', opacity: 0.7 }}>({data.vote_count.toLocaleString()} votes)</span>
-                    ) : null}
+                    <span>{Number(rating).toFixed(1)}</span>
+                    <span style={{ fontSize: '0.78em', opacity: 0.75 }}>
+                      {source}{votes ? ` • ${votes.toLocaleString()} votes` : ''}
+                    </span>
                     <span
                       style={{
                         fontSize: '0.72em',

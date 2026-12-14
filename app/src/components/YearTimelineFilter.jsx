@@ -118,7 +118,7 @@ const YearTimelineFilter = ({ sigmaInstance, isLoading, yearRange, setYearRange 
 
         {/* Bars */}
         {Array.from(yearCounts.entries()).map(([year, count], idx) => {
-          const h = count > 0 ? Math.max(1.5, (count / maxCount) * plotH) : 0;
+          const h = count > 0 ? Math.max(2, Math.sqrt(count / maxCount) * plotH) : 0;
           const x = padLeft + idx * barW;
           const y = padTop + plotH - h;
           const inRange = year >= startYear && year <= endYear;

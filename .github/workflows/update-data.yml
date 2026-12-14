@@ -32,6 +32,7 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
         run: |
           python collect_telugu_movies.py --all
+          python enrich_imdb_ratings.py
           python enrich_dataset.py
           python compute_collab_axis.py
           python build_directors.py

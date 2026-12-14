@@ -146,7 +146,7 @@ export async function loadGraphData() {
 
     // Top = Early Release Year (1930s), Bottom = Recent Release Year (2020s)
     const movieY = (2030 - year) * 1800 + (Math.random() - 0.5) * 1200;
-    const movieX = 0 + (Math.random() - 0.5) * 32000;
+    const movieX = 0 + (Math.random() - 0.5) * 56000;
 
     graph.addNode(`movie_${movie.id}`, {
       label: movie.title,
@@ -205,7 +205,7 @@ export async function loadGraphData() {
 
     // Top = Early DOB (e.g. 1910s - NTR, ANR, S.V. Ranga Rao), Bottom = Recent DOB (e.g. 1990s/2000s - Vijay Deverakonda, Nani)
     const actorY = (2030 - actorDob) * 1800 + (Math.random() - 0.5) * 1200;
-    const actorX = -60000 + (Math.random() - 0.5) * 32000;
+    const actorX = -85000 + (Math.random() - 0.5) * 56000;
 
     graph.addNode(`actor_${actor.id}`, {
       label: actor.name,
@@ -249,7 +249,7 @@ export async function loadGraphData() {
 
     const debutYear = director.debut_year || 2010;
     const directorY = (2030 - debutYear) * 1800 + (Math.random() - 0.5) * 1200;
-    const directorX = 60000 + (Math.random() - 0.5) * 32000;
+    const directorX = 85000 + (Math.random() - 0.5) * 56000;
 
     // Distinct Sky Blue / Azure tone for Directors
     const directorColor = '#0284c7';
