@@ -716,3 +716,14 @@ select:focus {
   cursor: pointer;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
+
+.atlas-home,.atlas-profile{color:#fff4da;font-size:13px;font-weight:600}
+.atlas-home{margin-left:auto;order:3;margin-right:16px}
+.toggle-line{padding:0;border:0;flex-shrink:0;min-height:0;border-radius:0}
+.toggle-line span{display:none}
+@media(max-width:760px){
+ header .meta{display:none}header h1{padding-left:10px}
+ .shell{display:block}.stage{height:100%;width:100%}
+ .shell aside{position:absolute;top:42px;bottom:0;width:min(85vw,340px);z-index:24;background:#7a321c}.shell aside.closed{display:none}.shell .detail{right:0}
+ .toggle-line{position:absolute;bottom:12px;z-index:26;width:auto;padding:9px 12px;border:1px solid #e0cfc0;border-radius:4px;background:#fff9ed;color:#61280f;font-weight:650}.toggle-line:hover{background:#fff}.toggle-line span{display:block}.toggle-line:after{display:none}.list-panel+.toggle-line{left:10px}.stage+.toggle-line{right:10px}.shell .panel{padding-bottom:60px}
+}

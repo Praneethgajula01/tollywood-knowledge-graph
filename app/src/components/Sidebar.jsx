@@ -550,6 +550,9 @@ const Sidebar = ({ selectedNodeId, setSelectedNodeId, setHoveredNodeId, sigmaIns
           </button>
         </div>
         <h2>{label}</h2>
+        <a className="atlas-profile" href={(type === 'movie' ? '/movies/' : '/people/') + data.id}>
+          {type === 'movie' ? 'Open film page' : 'Open person profile'} ↗
+        </a>
       </div>
 
       <div className="sidebar-content">

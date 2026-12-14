@@ -25,6 +25,8 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
   useEffect(() => {
     loadGraphData().then(graph => {
       loadGraph(graph);
+      const focusRequestedNode = requestedNode && graph.hasNode(requestedNode);
+      if (focusRequestedNode) setSelectedNode(requestedNode);
       setIsLoading(false);
       
       // Wait for the camera to fit the graph, then lock zoom out and record initial state
@@ -33,13 +35,17 @@ const GraphManager = ({ setHoveredNode, hoveredNodeId, selectedNodeId, setSelect
           const state = sigma.getCamera().getState();
           sigma.setSetting("zoomMax", state.ratio);
           sigma.setSetting("initialCameraState", { x: state.x, y: state.y, ratio: state.ratio });
+          if (focusRequestedNode) {
+            const point = sigma.getNodeDisplayData(requestedNode);
+            if (point) sigma.getCamera().animate({ x: point.x, y: point.y }, { duration: 350 });
+          }
         }
       }, 100);
     }).catch(error => {
       console.error("Failed to load graph data", error);
       setIsLoading(false);
     });
-  }, [loadGraph, setIsLoading, sigma]);
+  }, [loadGraph, setIsLoading, setSelectedNode, sigma]);
 
   useEffect(() => {
     registerEvents({
@@ -506,6 +512,11 @@ const sigmaSettings = {
   }
 };
 
+const query = new URLSearchParams(location.search);
+const requestedRole = ['movie', 'actor', 'director'].find(role => /^\d+$/.test(query.get(role) || ''));
+const requestedNode = requestedRole && requestedRole + '_' + query.get(requestedRole);
+const wideScreen = () => !window.matchMedia('(max-width: 760px)').matches;
+
 function App() {
   const [selectedNodeId, setSelectedNodeId] = useState(null);
   const [hoveredNodeId, setHoveredNodeId] = useState(null);
@@ -513,11 +524,11 @@ function App() {
   const [sigmaInstance, setSigmaInstance] = useState(null);
   const [castNetworkMode, setCastNetworkMode] = useState(true);
   
-  const [leftOpen, setLeftOpen] = useState(true);
-  const [rightOpen, setRightOpen] = useState(true);
+  const [leftOpen, setLeftOpen] = useState(wideScreen);
+  const [rightOpen, setRightOpen] = useState(() => Boolean(requestedNode) || wideScreen());
   const [yearRange, setYearRange] = useState([MIN_YEAR, MAX_YEAR]);
   const [selectedGenres, setSelectedGenres] = useState([]);
-  const [showDirectors, setShowDirectors] = useState(false);
+  const [showDirectors, setShowDirectors] = useState(requestedRole === 'director');
   const [density, setDensity] = useState('light');
 
   const cycleDensity = () => {
@@ -528,6 +539,7 @@ function App() {
     <>
       <header>
         <h1>Telugu Movies Graph</h1>
+        <a className="atlas-home" href="/home">Chitra Atlas home ↗</a>
         <div className="meta">తెలుగు సినిమా… ఒకే గ్రాఫ్లో</div>
       </header>
       <div className="shell">
@@ -554,7 +566,7 @@ function App() {
           </div>
         </aside>
 
-        <div className="toggle-line" onClick={() => setLeftOpen(!leftOpen)} title="Toggle Left Panel"></div>
+        <button className="toggle-line" aria-expanded={leftOpen} aria-label="Toggle Left Panel" onClick={() => { setLeftOpen(!leftOpen); if (!wideScreen()) setRightOpen(false); }} title="Toggle Left Panel"><span>Filters</span></button>
 
         <main className="stage" id="graphStage">
           <div
@@ -643,7 +655,7 @@ function App() {
           </SigmaContainer>
         </main>
 
-        <div className="toggle-line" onClick={() => setRightOpen(!rightOpen)} title="Toggle Right Panel"></div>
+        <button className="toggle-line" aria-expanded={rightOpen} aria-label="Toggle Right Panel" onClick={() => { setRightOpen(!rightOpen); if (!wideScreen()) setLeftOpen(false); }} title="Toggle Right Panel"><span>Details</span></button>
 
         <aside className={`detail ${rightOpen ? '' : 'closed'}`} id="detailPanel">
           <Sidebar

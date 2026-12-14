@@ -48,28 +48,48 @@ The frontend visualizes the generated graph data in an interactive web applicati
 - **React.js:** For building the interactive user interface.
 - **Vite:** Next-generation frontend tooling for fast builds.
 - **CSS3 / HTML5:** For styling and structure.
-- *(Any graph visualization libraries you may have added, e.g., D3.js, Cytoscape, or React Force Graph)*
+- **Graphology and Sigma.js:** Graph construction and interactive rendering.
 
 ---
 
-## 🚀 Getting Started
+## Run Chitra Atlas locally
 
-To run the web application locally:
+Extract the complete ZIP first. Install Node.js 22.12 or newer (Node.js 24 is also supported). Open PowerShell or a terminal in the extracted `telugu-movies-kg` folder. Run:
 
-1. Navigate to the `app` directory:
-   ```bash
-   cd app
-   ```
+```sh
+cd app
+npm ci
+npm run dev -- --open /home
+```
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+Vite prints the local address. Append `/home` to that address for Discover, or open the base address for the original graph. The default development port is 5173. Stop the server with Ctrl+C. If Windows blocks the PowerShell npm script, use `npm.cmd` in place of `npm`.
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
+### Pages
 
-Enjoy exploring the Tollywood Knowledge Graph!
+| Address | Page |
+|---|---|
+| `/` or `/explore` | Original knowledge graph workspace |
+| `/home` | Discover, featured films and decade browsing |
+| `/movies` | Movie catalogue with title, genre and decade filters |
+| `/people` | People directory with name and role filters |
+| `/search?q=Ram+Charan` | Search films and people |
+| `/movies/579974` | RRR, cast and director credits |
+| `/people/147023` | Ram Charan’s filmography and frequent collaborators |
+| `/explore?movie=579974` | Open the graph with RRR selected |
 
+### Production build
+
+From the same `app` directory, run:
+
+```sh
+npm run build
+npm run preview -- --open /home
+```
+
+The production build is in `app/dist`. To host it, serve this directory at the domain root and configure a single-page app fallback to `index.html` for page URLs such as `/people/147023`. Serve existing asset files directly. Graph rendering requires a WebGL-capable browser.
+
+### Data and images
+
+Browsing uses the supplied JSON exports in `app/public/data`. You can run the website without executing the Python collector or setting a TMDB API key. On startup and production build, `scripts/catalogue.mjs` generates small browse indexes and groups of detail records from the current exports. After updating the exports, restart the dev server or rebuild. People with acting and directing credits share a single profile by TMDB person ID. Shared-film counts are calculated from the cast and directors listed in this collection.
+
+The featured film images are bundled. Other posters and portraits load from TMDB and use a local placeholder when unavailable.
