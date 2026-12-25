@@ -580,7 +580,7 @@ function App() {
           </div>
         </aside>
 
-        <button className="toggle-line" aria-expanded={leftOpen} aria-label="Toggle Left Panel" onClick={() => { setLeftOpen(!leftOpen); if (!wideScreen()) setRightOpen(false); }} title="Toggle Left Panel"><span>Filters</span></button>
+        <button className="toggle-line" aria-expanded={leftOpen} aria-label="Toggle Left Panel" onClick={() => { setLeftOpen(!leftOpen); if (!wideScreen()) setRightOpen(false); }} title="Toggle Left Panel"><span>{leftOpen ? '✕ Graph' : 'Filters'}</span></button>
 
         <main className="stage" id="graphStage">
           <div
@@ -669,7 +669,7 @@ function App() {
           </SigmaContainer>
         </main>
 
-        <button className="toggle-line" aria-expanded={rightOpen} aria-label="Toggle Right Panel" onClick={() => { setRightOpen(!rightOpen); if (!wideScreen()) setLeftOpen(false); }} title="Toggle Right Panel"><span>Details</span></button>
+        <button className="toggle-line" aria-expanded={rightOpen} aria-label="Toggle Right Panel" onClick={() => { setRightOpen(!rightOpen); if (!wideScreen()) setLeftOpen(false); }} title="Toggle Right Panel"><span>{rightOpen ? '✕ Graph' : 'Details'}</span></button>
 
         <aside className={`detail ${rightOpen ? '' : 'closed'}`} id="detailPanel">
           <Sidebar

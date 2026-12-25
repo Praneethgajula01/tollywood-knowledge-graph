@@ -50,21 +50,28 @@ const DobScale = () => {
     <div className="simple-scale-container">
       <div className="simple-scale-axis-line"></div>
       <div className="simple-scale-title">YEAR</div>
-      {ticks.map(tick => {
-        if (tick.y < -30 || tick.y > window.innerHeight + 30) return null;
-        return (
-          <div
-            key={tick.year}
-            className="simple-scale-tick-wrap"
-            style={{ top: `${tick.y}px` }}
-            onClick={() => jumpToYear(tick.year)}
-            title={`Jump to year ${tick.year}`}
-          >
-            <div className="simple-scale-tick"></div>
-            <span className="simple-scale-label">{tick.year}</span>
-          </div>
-        );
-      })}
+      {(() => {
+        let lastY = -Infinity;
+        return [...ticks]
+          .sort((a, b) => a.y - b.y)
+          .map(tick => {
+            if (tick.y < 46 || tick.y > window.innerHeight - 20) return null;
+            if (tick.y - lastY < 24) return null;
+            lastY = tick.y;
+            return (
+              <div
+                key={tick.year}
+                className="simple-scale-tick-wrap"
+                style={{ top: `${tick.y}px` }}
+                onClick={() => jumpToYear(tick.year)}
+                title={`Jump to year ${tick.year}`}
+              >
+                <div className="simple-scale-tick"></div>
+                <span className="simple-scale-label">{tick.year}</span>
+              </div>
+            );
+          });
+      })()}
     </div>
   );
 };
