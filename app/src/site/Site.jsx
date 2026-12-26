@@ -111,7 +111,7 @@ function Header({ path }) {
               <a
                 key={url}
                 aria-current={
-                  path === url || path.startsWith(url + "/")
+                  (path === "" && url === "/home") || path === url || path.startsWith(url + "/")
                     ? "page"
                     : undefined
                 }
@@ -492,7 +492,7 @@ function Results({ data: [movies, people] }) {
   );
 }
 async function resolve(path) {
-  if (path === "/home") return [Home, await read("home"), "Discover"];
+  if (path === "" || path === "/" || path === "/home") return [Home, await read("home"), "Discover"];
   if (path === "/movies") return [Browse, await read("movies"), "Movies"];
   if (path === "/people") return [Browse, await read("people"), "People"];
   if (path === "/search")
